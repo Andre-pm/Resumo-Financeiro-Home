@@ -5,6 +5,14 @@
   const TEASER_PROGRESS = TEASER_FRAME / RIVE_DURATION_FRAMES;
   const INTRO_DURATION_MS = 950;
   const BOB_AMPLITUDE = 0.9 / RIVE_DURATION_FRAMES;
+  const COLUMN_HITS = [
+    { key: 'blue', frame: 27, vibrateMs: 12 },
+    { key: 'dark', frame: 45, vibrateMs: 14 },
+    { key: 'red', frame: 59, vibrateMs: 16 },
+  ];
+  const HIT_COOLDOWN_MS = 220;
+  const IMPACT_DURATION_MS = 220;
+  const IMPACT_DIP_PX = 4.6;
 
   const RIVE_TRACKS = {
     blueShapeY: [{ f: 64, v: 1.833 }, { f: 65, v: 1.833 }, { f: 74, v: 16.5 }],
@@ -32,6 +40,84 @@
   let introPlaying = false;
   let introStartTime = 0;
   let idleStartTime = 0;
+  let lastFrame = prefersReducedMotion ? 60 : 0;
+  const lastHitTime = { blue: 0, dark: 0, red: 0 };
+  const impactStart = { blue: -1, dark: -1, red: -1 };
+  const isIOS =
+    typeof navigator !== 'undefined' &&
+    (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  let iosHapticLabel = null;
+  let lastTouchFrame = null;
+
+  function initIOSHapticSwitch() {
+    if (prefersReducedMotion || !isIOS || iosHapticLabel || !document.body) return;
+    const label = document.createElement('label');
+    label.htmlFor = 'hero-ios-haptic-switch';
+    label.setAttribute('aria-hidden', 'true');
+    label.style.cssText =
+      'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.001;pointer-events:none;overflow:hidden;z-index:-1;';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.id = 'hero-ios-haptic-switch';
+    input.setAttribute('switch', '');
+    input.tabIndex = -1;
+    input.setAttribute('aria-hidden', 'true');
+    label.appendChild(input);
+    document.body.appendChild(label);
+    iosHapticLabel = label;
+  }
+
+  function triggerHaptic(pattern) {
+    if (prefersReducedMotion || typeof navigator === 'undefined') return;
+    if (typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate(pattern);
+      } catch (_) {}
+      return;
+    }
+    if (isIOS && iosHapticLabel) {
+      try {
+        iosHapticLabel.click();
+      } catch (_) {}
+    }
+  }
+
+  function detectColumnHits(prevFrame, currFrame, now) {
+    const triggered = [];
+    for (const hit of COLUMN_HITS) {
+      const crossedDown = prevFrame < hit.frame && currFrame >= hit.frame;
+      const crossedUp = prevFrame > hit.frame && currFrame <= hit.frame;
+      if ((crossedDown || crossedUp) && now - lastHitTime[hit.key] >= HIT_COOLDOWN_MS) {
+        lastHitTime[hit.key] = now;
+        impactStart[hit.key] = now;
+        triggered.push(hit.vibrateMs);
+      }
+    }
+    if (triggered.length === 1) {
+      triggerHaptic(triggered[0]);
+    } else if (triggered.length > 1) {
+      const pattern = [];
+      triggered.forEach((ms, idx) => {
+        if (idx > 0) pattern.push(28);
+        pattern.push(ms);
+      });
+      triggerHaptic(pattern);
+    }
+  }
+
+  function getImpactDip(key, now) {
+    if (prefersReducedMotion) return 0;
+    const start = impactStart[key];
+    if (start < 0) return 0;
+    const elapsed = now - start;
+    if (elapsed < 0 || elapsed >= IMPACT_DURATION_MS) {
+      impactStart[key] = -1;
+      return 0;
+    }
+    const u = elapsed / IMPACT_DURATION_MS;
+    return Math.sin(u * Math.PI) * Math.pow(1 - u, 1.4) * IMPACT_DIP_PX;
+  }
 
   // Exact Rive CubicInterpolator (0.42, 0.0, 0.58, 1.0)
   function cubicBezierEase(x) {
@@ -93,7 +179,30 @@
     return clamp(-rect.top / maxRunway, 0, 1);
   }
 
-  function applyLogoFrame(t) {
+  function getRawTargetFrame(vh) {
+    const raw = getRawScroll(vh);
+    return raw > 0.005
+      ? lerp(TEASER_PROGRESS, 1, raw) * RIVE_DURATION_FRAMES
+      : TEASER_PROGRESS * RIVE_DURATION_FRAMES;
+  }
+
+  function onTouchStartSync() {
+    if (prefersReducedMotion || !heroStage) return;
+    lastTouchFrame = getRawTargetFrame(window.innerHeight);
+  }
+
+  function onTouchMoveSync() {
+    if (prefersReducedMotion || !heroStage || introPlaying) return;
+    const currTouchFrame = getRawTargetFrame(window.innerHeight);
+    if (lastTouchFrame === null) {
+      lastTouchFrame = currTouchFrame;
+      return;
+    }
+    detectColumnHits(lastTouchFrame, currTouchFrame, performance.now());
+    lastTouchFrame = currTouchFrame;
+  }
+
+  function applyLogoFrame(t, now = performance.now()) {
     const p = clamp(t, 0, 1);
     const frame = p * RIVE_DURATION_FRAMES;
 
@@ -106,12 +215,26 @@
     const redRectSY = evalTrack(RIVE_TRACKS.redRectShapeY, frame);
     const redRectScY = evalTrack(RIVE_TRACKS.redRectScaleY, frame);
 
-    riveBlueBlockShape?.setAttribute('transform', `translate(-20.929, ${blueSY.toFixed(4)})`);
+    const blueDip = getImpactDip('blue', now);
+    const darkDip = getImpactDip('dark', now);
+    const redDip = getImpactDip('red', now);
+    const maxDip = Math.max(blueDip, darkDip, redDip);
+
+    riveBlueBlockShape?.setAttribute('transform', `translate(-20.929, ${(blueSY + blueDip).toFixed(4)})`);
     riveBlueBlockPath?.setAttribute('transform', `translate(0, ${bluePY.toFixed(4)}) scale(1, 0.8644)`);
-    riveDarkBarShape?.setAttribute('transform', `translate(-2.569, ${darkSY.toFixed(4)})`);
+    riveDarkBarShape?.setAttribute('transform', `translate(-2.569, ${(darkSY + darkDip).toFixed(4)})`);
     riveRedCircleShape?.setAttribute('transform', `translate(-21, ${circleSY.toFixed(4)})`);
-    riveRedCirclePath?.setAttribute('transform', `translate(${circlePX.toFixed(4)}, ${circlePY.toFixed(4)})`);
-    riveRedRectShape?.setAttribute('transform', `translate(20.9515, ${redRectSY.toFixed(4)}) scale(1, ${redRectScY.toFixed(4)})`);
+    if (maxDip > 0.001) {
+      const circleImpactY = circlePY + maxDip * 0.55;
+      const squash = maxDip * 0.032;
+      riveRedCirclePath?.setAttribute(
+        'transform',
+        `translate(${circlePX.toFixed(4)}, ${circleImpactY.toFixed(4)}) scale(${(1 + squash).toFixed(4)}, ${(1 - squash).toFixed(4)})`
+      );
+    } else {
+      riveRedCirclePath?.setAttribute('transform', `translate(${circlePX.toFixed(4)}, ${circlePY.toFixed(4)})`);
+    }
+    riveRedRectShape?.setAttribute('transform', `translate(20.9515, ${(redRectSY + redDip).toFixed(4)}) scale(1, ${redRectScY.toFixed(4)})`);
 
     // Soft shadow breathes gently with elevation cycle
     const shadowLift = Math.sin(p * Math.PI);
@@ -131,6 +254,7 @@
     }
 
     const now = performance.now();
+    const prevFrame = lastFrame;
     if (raw > 0.005) {
       introPlaying = false;
       idleStartTime = 0;
@@ -139,7 +263,10 @@
         Math.abs(target - logoProgress) < 0.001
           ? target
           : lerp(logoProgress, target, 0.25);
-      applyLogoFrame(logoProgress);
+      const currFrame = clamp(logoProgress, 0, 1) * RIVE_DURATION_FRAMES;
+      detectColumnHits(prevFrame, currFrame, now);
+      lastFrame = currFrame;
+      applyLogoFrame(logoProgress, now);
       return;
     }
 
@@ -150,7 +277,8 @@
         introPlaying = false;
         idleStartTime = now;
       }
-      applyLogoFrame(logoProgress);
+      lastFrame = clamp(logoProgress, 0, 1) * RIVE_DURATION_FRAMES;
+      applyLogoFrame(logoProgress, now);
       return;
     }
 
@@ -160,7 +288,10 @@
     const target =
       TEASER_PROGRESS - Math.sin((now - idleStartTime) * 0.0032) * BOB_AMPLITUDE;
     logoProgress = lerp(logoProgress, target, 0.2);
-    applyLogoFrame(logoProgress);
+    const currFrame = clamp(logoProgress, 0, 1) * RIVE_DURATION_FRAMES;
+    detectColumnHits(prevFrame, currFrame, now);
+    lastFrame = currFrame;
+    applyLogoFrame(logoProgress, now);
   }
 
   function init() {
@@ -189,6 +320,13 @@
       }
     }
 
+    initIOSHapticSwitch();
+    if (!prefersReducedMotion && isIOS) {
+      window.addEventListener('touchstart', onTouchStartSync, { passive: true });
+      window.addEventListener('touchmove', onTouchMoveSync, { passive: true });
+    }
+
+    lastFrame = clamp(logoProgress, 0, 1) * RIVE_DURATION_FRAMES;
     applyLogoFrame(logoProgress);
   }
 
