@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Resumo Financeiro / Privacy Policy</title>
+  <link rel="icon" type="image/png" href="assets/images/app_icon_dark.png" />
+
+  <!-- Apply theme before first paint (WebView compatible) -->
+  <script src="js/legal.js?v=1"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js?v=2"></script>
+
+  <link rel="stylesheet" href="css/base.css?v=5" />
+  <link rel="stylesheet" href="css/legal.css?v=1" />
+</head>
+<body id="top" class="legal-body page-privacy selection:bg-terracotta selection:text-cream min-h-screen flex flex-col">
+
+  <!-- Global Top Scroll Progress Bar -->
+  <div id="global-scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================
+       GLOBAL STICKY HEADER
+       ============================================ -->
+  <header class="legal-header fixed top-0 inset-x-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="legal-brand-icon-wrap">
+          <img
+            src="assets/images/app_icon_dark.png"
+            alt="Logo Resumo Financeiro"
+            class="w-7 h-7 object-contain shrink-0"
+          />
+        </span>
+        <span class="legal-brand-text text-sm font-extrabold tracking-tight">Resumo Financeiro</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Navegação legal" class="flex items-center gap-1 sm:gap-1.5 text-xs font-bold">
+          <a href="index.html" class="legal-nav-link px-2.5 py-1.5 rounded-full hidden sm:inline-flex items-center gap-1">
+            Início
+          </a>
+          <a href="privacy.html" aria-current="page" class="legal-nav-link is-active px-2.5 py-1.5 rounded-full inline-flex items-center gap-1">
+            Privacidade
+          </a>
+          <a href="terms.html" class="legal-nav-link px-2.5 py-1.5 rounded-full inline-flex items-center gap-1 whitespace-nowrap">
+            Termos<span class="hidden sm:inline"> de Uso</span>
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Mudar para tema escuro"
+          class="legal-theme-btn inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-bold cursor-pointer shrink-0"
+        >
+          <span class="material-icons-round text-[16px]" aria-hidden="true">dark_mode</span>
+          <span class="hidden sm:inline">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-14">
+    <!-- ============================================
+         HERO EDITORIAL (COBALT)
+         ============================================ -->
+    <section class="relative bg-cobalt cobalt-subtle-grid text-cream py-12 sm:py-16 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[11px] font-bold text-white">
+            <span class="material-icons-round text-[15px]" aria-hidden="true">verified_user</span>
+            Documento Legal • Privacidade
+          </span>
+
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] font-semibold text-white/90">
+            <span class="material-icons-round text-[14px]" aria-hidden="true">calendar_today</span>
+            <span>Última atualização: 22 de novembro de 2026</span>
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Política de Privacidade
+        </h1>
+        <p class="mt-1.5 text-base sm:text-lg font-semibold text-blue-100/90">
+          Privacy Policy
+        </p>
+        <p class="mt-4 max-w-2xl text-sm sm:text-base text-white/80 leading-relaxed">
+          Entenda de forma transparente como o <strong class="text-white">Resumo Financeiro</strong> protege suas informações com arquitetura 100% local, sem servidores próprios e sem venda de dados.
+        </p>
+
+        <!-- Language Switcher -->
+        <div class="mt-6 flex flex-wrap items-center gap-2.5" role="navigation" aria-label="Selecionar idioma">
+          <a href="#pt-br" data-lang-link="pt-br" class="legal-hero-lang is-active inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold">
+            <span class="font-mono text-[10px] opacity-80">PT-BR</span>
+            <span>Português</span>
+          </a>
+          <a href="#en" data-lang-link="en" class="legal-hero-lang inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold">
+            <span class="font-mono text-[10px] opacity-80">EN</span>
+            <span>English</span>
+          </a>
+        </div>
+
+        <!-- 3 Highlight Cards -->
+        <div class="mt-8 grid sm:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-4 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <span class="material-icons-round text-[19px]" aria-hidden="true">smartphone</span>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold text-white">100% Local &amp; Offline</p>
+              <p class="text-xs text-white/75 mt-0.5 leading-snug">Dados salvos apenas no seu aparelho.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-4 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <span class="material-icons-round text-[19px]" aria-hidden="true">lock</span>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold text-white">Criptografia AES-256-GCM</p>
+              <p class="text-xs text-white/75 mt-0.5 leading-snug">Backups protegidos por senha e biometria.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-4 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <span class="material-icons-round text-[19px]" aria-hidden="true">visibility_off</span>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold text-white">Zero Coleta ou Venda</p>
+              <p class="text-xs text-white/75 mt-0.5 leading-snug">Sem conta online, sem servidores próprios.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         DOCUMENT BODY + STICKY SIDEBAR
+         ============================================ -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
+        <div class="legal-side-card rounded-3xl p-4 sm:p-5">
+          <p class="legal-muted text-[11px] font-bold uppercase tracking-wider mb-3">Neste documento</p>
+
+          <div class="grid grid-cols-2 gap-1.5 mb-3 p-1 rounded-xl legal-mobile-jump">
+            <a href="#pt-br" data-lang-link="pt-br" class="legal-lang-tab is-active text-center rounded-lg py-1.5 text-[11px] font-extrabold">PT-BR</a>
+            <a href="#en" data-lang-link="en" class="legal-lang-tab text-center rounded-lg py-1.5 text-[11px] font-extrabold">English</a>
+          </div>
+
+          <!-- TOC: PT-BR -->
+          <nav data-toc-panel="pt-br" aria-label="Sumário em Português" class="space-y-0.5">
+            <a href="#pt-1" class="legal-toc-link"><span class="legal-toc-num">01</span><span>Identificação do Controlador</span></a>
+            <a href="#pt-2" class="legal-toc-link"><span class="legal-toc-num">02</span><span>Dados Inseridos no App</span></a>
+            <a href="#pt-3" class="legal-toc-link"><span class="legal-toc-num">03</span><span>PDF, Backups e Biometria</span></a>
+            <a href="#pt-4" class="legal-toc-link"><span class="legal-toc-num">04</span><span>Serviços de Terceiros</span></a>
+            <a href="#pt-5" class="legal-toc-link"><span class="legal-toc-num">05</span><span>Permissões do Dispositivo</span></a>
+            <a href="#pt-6" class="legal-toc-link"><span class="legal-toc-num">06</span><span>Retenção e Exclusão</span></a>
+            <a href="#pt-7" class="legal-toc-link"><span class="legal-toc-num">07</span><span>Direitos do Titular (LGPD)</span></a>
+            <a href="#pt-8" class="legal-toc-link"><span class="legal-toc-num">08</span><span>Segurança das Informações</span></a>
+            <a href="#pt-9" class="legal-toc-link"><span class="legal-toc-num">09</span><span>Crianças e Adolescentes</span></a>
+            <a href="#pt-10" class="legal-toc-link"><span class="legal-toc-num">10</span><span>Alterações nesta Política</span></a>
+            <a href="#pt-11" class="legal-toc-link"><span class="legal-toc-num">11</span><span>Contato</span></a>
+          </nav>
+
+          <!-- TOC: EN -->
+          <nav data-toc-panel="en" aria-label="Table of Contents in English" class="hidden space-y-0.5">
+            <a href="#en-1" class="legal-toc-link"><span class="legal-toc-num">01</span><span>Data Controller Info</span></a>
+            <a href="#en-2" class="legal-toc-link"><span class="legal-toc-num">02</span><span>Data Entered into the App</span></a>
+            <a href="#en-3" class="legal-toc-link"><span class="legal-toc-num">03</span><span>PDF, Backups &amp; Biometrics</span></a>
+            <a href="#en-4" class="legal-toc-link"><span class="legal-toc-num">04</span><span>Third-Party Services</span></a>
+            <a href="#en-5" class="legal-toc-link"><span class="legal-toc-num">05</span><span>Device Permissions</span></a>
+            <a href="#en-6" class="legal-toc-link"><span class="legal-toc-num">06</span><span>Retention and Deletion</span></a>
+            <a href="#en-7" class="legal-toc-link"><span class="legal-toc-num">07</span><span>Data Protection Rights</span></a>
+            <a href="#en-8" class="legal-toc-link"><span class="legal-toc-num">08</span><span>Data Security</span></a>
+            <a href="#en-9" class="legal-toc-link"><span class="legal-toc-num">09</span><span>Children's Privacy</span></a>
+            <a href="#en-10" class="legal-toc-link"><span class="legal-toc-num">10</span><span>Changes to This Policy</span></a>
+            <a href="#en-11" class="legal-toc-link"><span class="legal-toc-num">11</span><span>Contact Us</span></a>
+          </nav>
+        </div>
+
+        <a href="terms.html" class="legal-cross-link rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="legal-muted text-[10px] font-bold uppercase tracking-wider">Outro documento</p>
+            <p class="text-sm font-extrabold mt-0.5">Ler Termos de Uso</p>
+          </div>
+          <span class="w-9 h-9 rounded-xl legal-accent-badge flex items-center justify-center shrink-0">
+            <span class="material-icons-round text-[18px]" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+
+        <div class="legal-side-card rounded-3xl p-4">
+          <p class="legal-muted text-[10px] font-bold uppercase tracking-wider mb-1.5">Controlador / Contato</p>
+          <p class="text-sm font-extrabold legal-heading">André Pereira Martins</p>
+          <a href="mailto:andre.pereira.martins100@gmail.com" class="legal-contact-link text-xs font-semibold inline-flex items-center gap-1.5 mt-1.5">
+            <span class="material-icons-round text-[15px] shrink-0" aria-hidden="true">mail</span>
+            <span>andre.pereira.martins100@gmail.com</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Legal Content -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-8 min-w-0">
+        <!-- ============================================
+             PORTUGUÊS (PT-BR)
+             ============================================ -->
+        <section id="pt-br" class="legal-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b legal-divider">
+            <div>
+              <span class="legal-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-bold mb-2.5">
+                PT-BR
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight legal-heading">
+                Português (PT-BR)
+              </h2>
+            </div>
+            <p class="legal-muted text-xs font-semibold">
+              <strong>Última atualização:</strong> 22 de novembro de 2026
+            </p>
+          </div>
+
+          <div class="legal-prose space-y-4 mb-8">
+            <p>Esta Política de Privacidade descreve como o aplicativo <strong>Resumo Financeiro</strong> ("Aplicativo"), desenvolvido e mantido por <strong>André Pereira Martins</strong> ("Desenvolvedor", "Controlador", "nós" ou "nosso"), lida com as suas informações.</p>
+            <div class="legal-callout">
+              <p>O <strong>Resumo Financeiro</strong> foi projetado desde o princípio com foco em <strong>privacidade e funcionamento offline (<em>Privacy by Design</em>)</strong>. Em resumo: <strong>nós não coletamos, não acessamos, não armazenamos em servidores próprios e não vendemos os seus dados financeiros ou pessoais.</strong></p>
+            </div>
+            <p>Esta Política foi elaborada em conformidade com a Lei Geral de Proteção de Dados Pessoais brasileira (<strong>LGPD — Lei nº 13.709/2018</strong>), o Marco Civil da Internet (<strong>Lei nº 12.965/2014</strong>) e as diretrizes de privacidade da Apple App Store e Google Play Store.</p>
+          </div>
+
+          <div class="space-y-7">
+            <article id="pt-1" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">01</span>
+                <span>1. Identificação do Controlador</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Responsável / Controlador:</strong> André Pereira Martins (Pessoa Física)</li>
+                  <li><strong>E-mail de contato para assuntos de privacidade:</strong> <a href="mailto:andre.pereira.martins100@gmail.com">andre.pereira.martins100@gmail.com</a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="pt-2" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">02</span>
+                <span>2. Dados Inseridos no Aplicativo (Armazenamento 100% Local)</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Para oferecer suas funcionalidades de controle financeiro, o Aplicativo permite que você insira as seguintes informações:</p>
+                <ol>
+                  <li><strong>Nome ou Apelido de Perfil:</strong> Utilizado apenas para personalizar a saudação dentro do Aplicativo e identificar relatórios em PDF gerados por você;</li>
+                  <li><strong>Registros Financeiros e Cartões:</strong> Descrições, valores, datas de vencimento, status de pagamento, categorias, recorrências, rascunhos pendentes de lançamento rápido, faturas de cartão de crédito (nome identificador do cartão, dia de fechamento, dia de vencimento e cor) e limites de orçamento (geral e por categoria);</li>
+                  <li><strong>Preferências do Usuário:</strong> Idioma selecionado (Português ou Inglês), tema visual (Claro, Escuro ou Automático), preferência de ocultar valores monetários na tela, bloqueio biométrico na entrada do app, feedback tátil (vibração), configurações de lembretes de vencimento (horário e dias de antecedência) e atalhos personalizados dos widgets da tela inicial.</li>
+                </ol>
+                <p><strong>Onde esses dados ficam salvos?</strong> Todas essas informações são armazenadas <strong>exclusivamente no banco de dados local (<code>sqflite</code> / <code>financeiro.db</code>) e no arquivo local de preferências (<code>app_preferences.json</code>) na memória interna privada do seu próprio dispositivo móvel</strong>. Para exibir o resumo mensal e atalhos rápidos nos <strong>Widgets da Tela Inicial</strong> (iOS WidgetKit / Android AppWidget via <code>home_widget</code>), o Aplicativo sincroniza apenas o rótulo do mês, o saldo consolidado, a contagem de pendências e os botões de captura rápida dentro do container local compartilhado do próprio aparelho (App Group no iOS / SharedPreferences privado no Android). O Aplicativo não exige criação de conta online, não solicita e-mail, CPF, telefone, número de cartão de crédito ou senhas bancárias, e <strong>jamais transmite seus lançamentos financeiros para servidores do Desenvolvedor ou de terceiros</strong>.</p>
+              </div>
+            </article>
+
+            <article id="pt-3" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">03</span>
+                <span>3. Exportação de Relatórios (PDF), Backups Criptografados (<code>.bkp</code>) e Biometria</span>
+              </h3>
+              <div class="legal-prose">
+                <p>O Aplicativo oferece ferramentas locais para que você possa exportar seus dados:</p>
+                <ul>
+                  <li><strong>Relatórios em PDF:</strong> Gerados localmente no seu aparelho por meio dos pacotes <code>pdf</code> e <code>printing</code>.</li>
+                  <li><strong>Arquivos de Backup (<code>.bkp</code>):</strong> Cópias do banco de dados local geradas e restauradas via <code>file_picker</code> e <code>share_plus</code>. Ao exportar, você pode escolher entre:
+                    <ul>
+                      <li><strong>Com criptografia e biometria:</strong> Os dados são criptografados localmente com <strong>AES-256-GCM</strong> usando uma chave derivada da sua <strong>Senha de Backup</strong> via <strong>PBKDF2-HMAC-SHA256</strong> (pacote <code>cryptography</code>). A chave derivada pode ser armazenada apenas no cofre seguro do próprio aparelho (Keychain no iOS / Keystore no Android via <code>flutter_secure_storage</code>), protegida por biometria (Face ID / Touch ID / impressão digital) para restauração rápida.</li>
+                      <li><strong>Sem proteção:</strong> Exporta o arquivo <code>.bkp</code> sem criptografia, por escolha explícita do Usuário.</li>
+                    </ul>
+                  </li>
+                </ul>
+                <p><strong>Biometria (Bloqueio do App e Senha de Backup):</strong> O Aplicativo <strong>não coleta, não lê e não armazena dados biométricos</strong>; toda verificação de Face ID, Touch ID, impressão digital ou credencial do dispositivo (via sistema nativo e pacote <code>local_auth</code>) é executada exclusivamente pelo sistema operacional, tanto para o bloqueio opcional de acesso ao abrir o Aplicativo quanto para desbloquear a chave de backup. A Senha de Backup não é enviada a nenhum servidor e não pode ser recuperada pelo Desenvolvedor caso seja perdida.</p>
+                <p>O compartilhamento, envio ou salvamento desses arquivos (para Google Drive, iCloud, e-mail ou pasta local) ocorre <strong>exclusivamente por iniciativa e ação direta do Usuário</strong>.</p>
+              </div>
+            </article>
+
+            <article id="pt-4" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">04</span>
+                <span>4. Serviços de Terceiros e Processamento de Assinaturas</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Embora seus dados financeiros permaneçam 100% offline no dispositivo, o Aplicativo utiliza serviços técnicos estritamente necessários para gerenciamento de compras no aplicativo (<em>In-App Purchases</em>), tipografia e exibição de páginas legais:</p>
+                <h4>4.1. Apple App Store, Google Play Store e RevenueCat (Assinaturas PRO)</h4>
+                <p>Para verificar, processar, validar períodos de teste gratuito (<em>trial</em>) e restaurar compras do <strong>Plano PRO</strong> (assinatura mensal, anual ou compra vitalícia), o Aplicativo utiliza o SDK do <strong>RevenueCat</strong> (<code>purchases_flutter</code> / <code>purchases_ui_flutter</code>), integrado ao sistema de faturamento nativo da <strong>Apple App Store</strong> (StoreKit) e da <strong>Google Play Store</strong> (Google Play Billing).</p>
+                <ul>
+                  <li><strong>Quais dados são tratados pelo RevenueCat:</strong> Identificador anônimo do usuário no aplicativo (<em>App User ID</em> gerado aleatoriamente), histórico de recibos de compra do aplicativo, status da assinatura (<code>resumo_financeiro_pro</code>), elegibilidade a testes gratuitos, país/idioma da loja e dados técnicos básicos do dispositivo (sistema operacional e versão do app) necessários para validar a licença PRO e prevenir fraudes.</li>
+                  <li><strong>Dados de pagamento:</strong> O Desenvolvedor e o RevenueCat <strong>não têm acesso</strong> aos dados do seu cartão de crédito, conta bancária ou credenciais de pagamento, os quais são processados exclusivamente pela Apple ou pelo Google.</li>
+                  <li><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do RevenueCat</a></li>
+                  <li><a href="https://www.apple.com/br/legal/privacy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da Apple</a></li>
+                  <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a></li>
+                </ul>
+                <h4>4.2. Google Fonts e Páginas Legais (WebView)</h4>
+                <p>O Aplicativo utiliza o pacote <code>google_fonts</code> para exibir a tipografia da interface e <code>webview_flutter</code> para abrir estes Termos de Uso e Política de Privacidade dentro do app, o que envolve requisições HTTPS padrão (como endereço IP do dispositivo) apenas para entregar esses recursos estáticos.</p>
+              </div>
+            </article>
+
+            <article id="pt-5" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">05</span>
+                <span>5. Permissões do Dispositivo Utilizadas pelo Aplicativo</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Notificações, Alarmes Exatos e Vibração (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>USE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>):</strong> Utilizadas exclusivamente para agendar e exibir lembretes locais de contas a vencer nos dias e horários configurados por você, reagendá-los caso o aparelho seja reiniciado e fornecer feedback tátil opcional nas interações da interface.</li>
+                  <li><strong>Biometria / Face ID (<code>NSFaceIDUsageDescription</code>, <code>USE_BIOMETRIC</code>):</strong> Utilizada exclusivamente para o bloqueio opcional de acesso na entrada/retorno ao Aplicativo e para proteger e desbloquear a chave criptográfica de backup salva no cofre seguro do dispositivo.</li>
+                  <li><strong>Acesso à Internet (<code>INTERNET</code>):</strong> Utilizado para validar compras/assinaturas do Plano PRO junto às lojas/RevenueCat, baixar fontes tipográficas e abrir as páginas legais.</li>
+                  <li><strong>Seleção e Compartilhamento de Arquivos:</strong> O acesso a arquivos ocorre somente sob demanda por meio do seletor nativo do sistema operacional quando você escolhe importar um arquivo <code>.bkp</code> ou compartilhar um relatório PDF/backup. O Aplicativo não vasculha nem lê outros arquivos do seu dispositivo.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="pt-6" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">06</span>
+                <span>6. Retenção e Exclusão de Dados</span>
+              </h3>
+              <div class="legal-prose">
+                <ol>
+                  <li><strong>Dados Locais:</strong> Seus dados financeiros e seu nome de perfil permanecem armazenados no seu aparelho apenas enquanto você mantiver o Aplicativo instalado e ativo.</li>
+                  <li><strong>Como excluir todos os seus dados:</strong> Você pode apagar instantânea e permanentemente todos os seus dados locais acessando a aba <strong>Ajustes</strong> e tocando em <strong>"Sair" / "Sair e Excluir"</strong> (onde você pode optar por exportar um backup antes de sair ou marcar a opção para excluir também os arquivos de backup locais junto com a remoção definitiva do banco <code>financeiro.db</code>) ou desinstalando o Aplicativo.</li>
+                  <li><strong>Registros de Compra:</strong> Os registros técnicos de transações financeiras de assinatura junto à Apple, Google e RevenueCat são mantidos por esses provedores pelo período exigido pela legislação aplicável.</li>
+                </ol>
+              </div>
+            </article>
+
+            <article id="pt-7" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">07</span>
+                <span>7. Direitos do Titular dos Dados (LGPD)</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Nos termos do Art. 18 da LGPD, você exerce acesso, correção, portabilidade e eliminação diretamente no Aplicativo (editando lançamentos, exportando PDF/<code>.bkp</code> ou usando <em>"Sair e Excluir"</em>). Para dúvidas sobre identificadores anônimos do RevenueCat, entre em contato por e-mail.</p>
+              </div>
+            </article>
+
+            <article id="pt-8" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">08</span>
+                <span>8. Segurança das Informações</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Os dados ficam armazenados no diretório privado (<em>sandbox</em>) do sistema operacional, o acesso ao app pode ser protegido por bloqueio biométrico, e os backups podem ser protegidos com criptografia AES-256-GCM e chave biométrica no Keychain/Keystore. Recomendamos manter o aparelho protegido por senha, PIN ou biometria e guardar sua Senha de Backup em local seguro.</p>
+              </div>
+            </article>
+
+            <article id="pt-9" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">09</span>
+                <span>9. Privacidade de Crianças e Adolescentes</span>
+              </h3>
+              <div class="legal-prose">
+                <p>O Aplicativo não é direcionado a crianças menores de 13 anos e não coleta intencionalmente dados pessoais de crianças.</p>
+              </div>
+            </article>
+
+            <article id="pt-10" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">10</span>
+                <span>10. Alterações nesta Política de Privacidade</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Esta Política pode ser atualizada periodicamente, com revisão da data de "Última atualização" no topo do documento.</p>
+              </div>
+            </article>
+
+            <article id="pt-11" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">11</span>
+                <span>11. Contato</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Responsável:</strong> André Pereira Martins</li>
+                  <li><strong>E-mail:</strong> <a href="mailto:andre.pereira.martins100@gmail.com">andre.pereira.martins100@gmail.com</a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================================
+             ENGLISH (EN)
+             ============================================ -->
+        <section id="en" class="legal-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b legal-divider">
+            <div>
+              <span class="legal-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-bold mb-2.5">
+                EN
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight legal-heading">
+                English (EN)
+              </h2>
+            </div>
+            <p class="legal-muted text-xs font-semibold">
+              <strong>Last updated:</strong> November 22, 2026
+            </p>
+          </div>
+
+          <div class="legal-prose space-y-4 mb-8">
+            <p>This Privacy Policy describes how the <strong>Financial Summary</strong> (<em>Resumo Financeiro</em>, the "App") mobile application, developed and maintained by <strong>André Pereira Martins</strong> ("Developer", "Data Controller", "we", "us", or "our"), handles your information.</p>
+            <div class="legal-callout">
+              <p><strong>Financial Summary</strong> was built from the ground up with <strong>Privacy by Design and offline-first operation</strong>. In short: <strong>we do not collect, access, store on our own servers, or sell your personal or financial data.</strong></p>
+            </div>
+            <p>This Policy is designed to comply with the Brazilian General Data Protection Law (<strong>LGPD — Law No. 13,709/2018</strong>), international privacy principles (such as GDPR where applicable), and the privacy requirements of the Apple App Store and Google Play Store.</p>
+          </div>
+
+          <div class="space-y-7">
+            <article id="en-1" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">01</span>
+                <span>1. Data Controller Information</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Developer / Data Controller:</strong> André Pereira Martins</li>
+                  <li><strong>Privacy Contact Email:</strong> <a href="mailto:andre.pereira.martins100@gmail.com">andre.pereira.martins100@gmail.com</a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="en-2" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">02</span>
+                <span>2. Data Entered into the App (100% Local Storage)</span>
+              </h3>
+              <div class="legal-prose">
+                <ol>
+                  <li><strong>Profile Name or Nickname:</strong> Used solely to personalize the greeting inside the App and label PDF reports generated by you;</li>
+                  <li><strong>Financial Records &amp; Credit Card Bills:</strong> Descriptions, amounts, due dates, payment status, categories, recurrence rules, pending quick-capture drafts, credit card bill settings (card name, closing day, due day, and color), and budget limits;</li>
+                  <li><strong>User Preferences:</strong> Selected language (Portuguese or English), visual theme (Light, Dark, or System), hide monetary amounts toggle, biometric app-entry lock preference, haptic feedback toggle, due-date notification settings, and custom home screen widget shortcuts.</li>
+                </ol>
+                <p>All of this information is stored <strong>exclusively in a local SQLite database (<code>sqflite</code> / <code>financeiro.db</code>) and local preferences file (<code>app_preferences.json</code>) within your mobile device's private internal storage</strong>. To power the <strong>Home Screen Widgets</strong> (iOS WidgetKit / Android AppWidget via <code>home_widget</code>), the App syncs only the current month label, consolidated balance, pending draft count, and quick-capture buttons inside the device's local shared container (iOS App Group / Android private SharedPreferences). The App does not require an online account, never asks for credit card numbers or banking credentials, and <strong>never transmits your financial transactions to any servers owned by the Developer or third parties</strong>.</p>
+              </div>
+            </article>
+
+            <article id="en-3" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">03</span>
+                <span>3. Exporting PDF Reports, Encrypted Backups (<code>.bkp</code>), and Biometrics</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>PDF Reports:</strong> Generated locally on your device via <code>pdf</code> and <code>printing</code>.</li>
+                  <li><strong>Backup Files (<code>.bkp</code>):</strong> Exported and restored via <code>file_picker</code> and <code>share_plus</code>. When exporting, you may choose:
+                    <ul>
+                      <li><strong>With encryption &amp; biometrics:</strong> Encrypted locally using <strong>AES-256-GCM</strong> with a key derived from your <strong>Backup Password</strong> via <strong>PBKDF2-HMAC-SHA256</strong> (<code>cryptography</code>). The derived key can be stored only in your device's secure vault (iOS Keychain / Android Keystore via <code>flutter_secure_storage</code>) protected by biometrics (Face ID / Touch ID / fingerprint) for quick restore.</li>
+                      <li><strong>Without protection:</strong> Exports the <code>.bkp</code> file unencrypted, at your explicit choice.</li>
+                    </ul>
+                  </li>
+                </ul>
+                <p><strong>Biometrics (App Lock &amp; Backup Password):</strong> The App <strong>does not collect, read, or store biometric data</strong>; all Face ID, Touch ID, fingerprint, or device credential verification (via native OS APIs and <code>local_auth</code>) is handled solely by the operating system, both for the optional app-entry lock and for unlocking your backup encryption key. Your Backup Password is never sent to any server and cannot be recovered by the Developer if lost.</p>
+              </div>
+            </article>
+
+            <article id="en-4" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">04</span>
+                <span>4. Third-Party Services and Subscription Processing</span>
+              </h3>
+              <div class="legal-prose">
+                <h4>4.1. Apple App Store, Google Play Store, and RevenueCat (PRO Subscriptions)</h4>
+                <p>To process, validate, check free trial eligibility, and restore purchases of the <strong>PRO Plan</strong>, the App integrates the <strong>RevenueCat</strong> SDK (<code>purchases_flutter</code> / <code>purchases_ui_flutter</code>) alongside <strong>Apple App Store</strong> (StoreKit) and <strong>Google Play Store</strong> (Google Play Billing). Neither the Developer nor RevenueCat has access to your credit card numbers or billing credentials.</p>
+                <ul>
+                  <li><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat Privacy Policy</a></li>
+                  <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+                  <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+                </ul>
+                <h4>4.2. Google Fonts and Legal Pages (WebView)</h4>
+                <p>The App uses <code>google_fonts</code> for typography and <code>webview_flutter</code> to display these legal pages in-app, involving standard HTTPS requests only to deliver those static assets.</p>
+              </div>
+            </article>
+
+            <article id="en-5" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">05</span>
+                <span>5. Device Permissions Used by the App</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Notifications, Exact Alarms, and Vibration:</strong> Used exclusively to schedule and display local reminders for unpaid bills and provide optional haptic feedback.</li>
+                  <li><strong>Biometrics / Face ID (<code>NSFaceIDUsageDescription</code>, <code>USE_BIOMETRIC</code>):</strong> Used exclusively for optional biometric lock when opening/resuming the App and to protect and unlock the local backup encryption key in your device's Keychain/Keystore.</li>
+                  <li><strong>Internet Access:</strong> Used to verify PRO Plan purchases with the app stores/RevenueCat, download typography assets, and load legal pages.</li>
+                  <li><strong>File Selection and Sharing:</strong> File access occurs only on demand via the operating system's native picker/share sheet.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="en-6" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">06</span>
+                <span>6. Data Retention and Deletion</span>
+              </h3>
+              <div class="legal-prose">
+                <p>You can permanently erase all local data at any time via <strong>Settings &gt; Log Out / Log Out and Delete</strong> (where you can choose to export a backup before leaving or check the option to also delete local backup files along with the permanent removal of <code>financeiro.db</code>) or by uninstalling the App.</p>
+              </div>
+            </article>
+
+            <article id="en-7" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">07</span>
+                <span>7. Your Data Protection Rights</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Under LGPD and GDPR (where applicable), you exercise access, correction, portability, and deletion directly within the App. For inquiries regarding anonymous RevenueCat identifiers, contact us by email.</p>
+              </div>
+            </article>
+
+            <article id="en-8" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">08</span>
+                <span>8. Data Security</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Your App data is stored inside the application's private sandbox directory, app access can be protected with biometric lock, and backups can be protected with AES-256-GCM encryption and biometric key storage. Keep your device protected with a passcode or biometric lock and store your Backup Password safely.</p>
+              </div>
+            </article>
+
+            <article id="en-9" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">09</span>
+                <span>9. Children's Privacy</span>
+              </h3>
+              <div class="legal-prose">
+                <p>The App is not directed at children under the age of 13 and we do not knowingly collect personal information from children.</p>
+              </div>
+            </article>
+
+            <article id="en-10" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">10</span>
+                <span>10. Changes to This Privacy Policy</span>
+              </h3>
+              <div class="legal-prose">
+                <p>We may update this Privacy Policy from time to time and revise the "Last updated" date at the top.</p>
+              </div>
+            </article>
+
+            <article id="en-11" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">11</span>
+                <span>11. Contact Us</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Developer:</strong> André Pereira Martins</li>
+                  <li><strong>Email:</strong> <a href="mailto:andre.pereira.martins100@gmail.com">andre.pereira.martins100@gmail.com</a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-cream/80 py-10 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cream p-1 shadow-sm shrink-0">
+          <img
+            src="assets/images/app_icon_dark.png"
+            alt="Logo Resumo Financeiro"
+            class="w-full h-full object-contain"
+          />
+        </span>
+        <span class="text-sm font-extrabold text-cream">Resumo Financeiro</span>
+      </a>
+
+      <nav aria-label="Links legais no rodapé" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-cream/70">
+        <a href="index.html" class="hover:text-cream transition">Início</a>
+        <a href="privacy.html" class="text-cream underline underline-offset-4">Política de Privacidade</a>
+        <a href="terms.html" class="hover:text-cream transition">Termos de Uso</a>
+      </nav>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-xs">
+        <p class="text-cream/55 text-center">Feito Por <a href="https://github.com/Andre-pm" target="_blank" rel="noopener noreferrer" class="font-bold text-cream hover:text-emerald-300 underline underline-offset-2 transition">André Pereira Martins</a></p>
+        <a href="#top" class="font-bold text-cream hover:text-emerald-300 transition whitespace-nowrap">Voltar ao topo &uarr;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

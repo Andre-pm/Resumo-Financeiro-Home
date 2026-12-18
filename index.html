@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumo Financeiro — Site Parallax Interativo</title>
+  <link rel="icon" type="image/png" href="assets/images/app_icon_dark.png" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js?v=2"></script>
+
+  <link rel="stylesheet" href="css/base.css?v=5" />
+  <link rel="stylesheet" href="css/theme.css?v=2" />
+  <link rel="stylesheet" href="css/animations.css?v=4" />
+</head>
+<body class="bg-cream text-obsidian selection:bg-terracotta selection:text-cream">
+
+  <!-- Global Top Scroll Progress Bar -->
+  <div id="global-scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Side Scroll Navigator (Desktop XL+) -->
+  <aside
+    id="side-scroll-nav"
+    aria-label="Progresso das funções"
+    class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3 bg-cream/85 backdrop-blur-md border border-obsidian/10 rounded-full px-2 py-3 shadow-lg"
+  >
+    <a href="#hero-scroll-stage" class="group relative flex items-center justify-center p-0.5" title="Logo Animado">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Início</span>
+      <span data-section="hero-scroll-stage" class="side-dot is-active w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-planilha" class="group relative flex items-center justify-center p-0.5" title="Dashboard &amp; Vencimentos">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Dashboard</span>
+      <span data-section="sec-planilha" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-lembretes" class="group relative flex items-center justify-center p-0.5" title="Lembretes">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Lembretes</span>
+      <span data-section="sec-lembretes" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-biometria" class="group relative flex items-center justify-center p-0.5" title="Biometria &amp; Face ID">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Face ID</span>
+      <span data-section="sec-biometria" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-categorias" class="group relative flex items-center justify-center p-0.5" title="Categorias">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Categorias</span>
+      <span data-section="sec-categorias" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-widgets" class="group relative flex items-center justify-center p-0.5" title="Widgets">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Widgets</span>
+      <span data-section="sec-widgets" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-evolucao" class="group relative flex items-center justify-center p-0.5" title="Evolução">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Evolução</span>
+      <span data-section="sec-evolucao" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-exportar" class="group relative flex items-center justify-center p-0.5" title="Exportar PDF">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">PDF</span>
+      <span data-section="sec-exportar" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-faturas" class="group relative flex items-center justify-center p-0.5" title="Faturas">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Faturas</span>
+      <span data-section="sec-faturas" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+    <a href="#sec-resumo-funcoes" class="group relative flex items-center justify-center p-0.5" title="Todas as Funções">
+      <span class="pointer-events-none absolute right-full mr-3 opacity-0 group-hover:opacity-100 transition text-[10px] font-bold bg-obsidian text-cream px-2 py-0.5 rounded-full whitespace-nowrap shadow-sm">Resumo</span>
+      <span data-section="sec-resumo-funcoes" class="side-dot w-2 h-2 rounded-full bg-obsidian/25 transition-all"></span>
+    </a>
+  </aside>
+
+  <!-- ============================================
+       GLOBAL STICKY HEADER
+       ============================================ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-cream/85 backdrop-blur-md border-b border-obsidian/8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#hero-scroll-stage" class="flex items-center gap-2.5 shrink-0">
+        <!-- App Icon Logo -->
+        <img
+          src="assets/images/app_icon_dark.png"
+          alt="Logo Resumo Financeiro"
+          class="w-7 h-7 object-contain shrink-0"
+        />
+        <span class="text-sm font-extrabold tracking-tight text-obsidian">Resumo Financeiro</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-obsidian/70">
+        <a href="#sec-planilha" class="hover:text-obsidian transition">Dashboard</a>
+        <a href="#sec-lembretes" class="hover:text-cobalt transition">Lembretes</a>
+        <a href="#sec-biometria" class="hover:text-terracotta transition">Face ID</a>
+        <a href="#sec-categorias" class="hover:text-cobalt transition">Categorias</a>
+        <a href="#sec-widgets" class="hover:text-obsidian transition">Widgets</a>
+        <a href="#sec-evolucao" class="hover:text-cobalt transition">Evolução</a>
+        <a href="#sec-exportar" class="hover:text-terracotta transition">PDF</a>
+        <a href="#sec-faturas" class="hover:text-cobalt transition">Faturas</a>
+      </nav>
+
+      <a
+        href="#sec-resumo-funcoes"
+        class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-obsidian hover:bg-cobalt text-cream text-[11px] font-extrabold px-3.5 py-2 transition"
+      >
+        <span>Funções</span>
+        <span aria-hidden="true">&darr;</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================
+         HERO SECTION: SCROLL-DRIVEN LOGO ANIMATION
+         (Recreated frame-by-frame from your pocket video!)
+         ============================================ -->
+    <section id="hero-scroll-stage" class="relative h-[220vh] bg-cream">
+      <div class="sticky top-0 h-screen pt-14 flex flex-col items-center justify-center px-4 sm:px-6 overflow-hidden">
+        <!-- Subtle decorative floating sparkles -->
+        <svg class="animate-sparkle pointer-events-none absolute top-24 left-[12%] w-6 h-6 text-terracotta/40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1z" />
+        </svg>
+        <svg class="animate-sparkle pointer-events-none absolute bottom-28 right-[12%] w-5 h-5 text-cobalt/35" style="animation-delay: 1.1s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1z" />
+        </svg>
+
+        <!-- Headline -->
+        <div class="text-center max-w-2xl mx-auto mb-3 sm:mb-5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-obsidian/6 border border-obsidian/10 px-3 py-1 text-[11px] font-bold text-obsidian/75 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            Role a tela para animar o logo
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-obsidian">
+            Sua planilha virou <span class="text-terracotta">App</span>
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-obsidian/65 font-medium">
+            Animação guiada pelo scroll • Controle financeiro limpo, privado e no seu bolso.
+          </p>
+        </div>
+
+        <!-- Animated Pocket Logo Stage (extracted 1:1 from logo_animation_rm.riv) -->
+        <div class="relative flex flex-col items-center justify-center w-full max-w-[290px] sm:max-w-[330px]">
+          <svg
+            id="hero-logo-svg"
+            viewBox="0 0 500 500"
+            class="w-48 h-48 sm:w-64 sm:h-64 drop-shadow-[0_24px_38px_rgba(17,17,19,0.12)]"
+            role="img"
+            aria-label="Animação do logo Resumo Financeiro"
+          >
+            <defs>
+              <!-- Gradientes exatos de Artboard 1 / Timeline 1 -->
+              <linearGradient id="rive-pocket-grad" x1="-34.11" y1="0" x2="34.11" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="2.58%" stop-color="#252323" />
+                <stop offset="100%" stop-color="#000000" />
+              </linearGradient>
+              <linearGradient id="rive-dark-grad" x1="-13.013" y1="0" x2="13.011" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="2.58%" stop-color="#252323" />
+                <stop offset="100%" stop-color="#000000" />
+              </linearGradient>
+              <radialGradient id="rive-blue-grad" cx="-13.014" cy="0.0009" r="26.028" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1e357d" />
+                <stop offset="100%" stop-color="#294cba" />
+              </radialGradient>
+              <radialGradient id="rive-circle-grad" cx="-9.2916" cy="-5.4402" r="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#832419" />
+                <stop offset="100%" stop-color="#b93627" />
+              </radialGradient>
+              <radialGradient id="rive-redrect-grad" cx="-49.7178" cy="39.9247" r="93.9209" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ae3224" />
+                <stop offset="100%" stop-color="#b93627" />
+              </radialGradient>
+
+              <!-- Máscara aberta no topo com silhueta exata do bolso na base (Node [4] coords) -->
+              <clipPath id="rive-pocket-clip">
+                <path d="M -36 -80 H 36 V -3.56 H 34.11 V 28.46 C 34.11 42.267 22.917 53.46 9.11 53.46 L -9.11 53.46 C -22.917 53.46 -34.11 42.267 -34.11 28.46 V -3.56 H -36 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Sombra suave no chão -->
+            <ellipse id="logo-shadow" cx="250" cy="454" rx="106" ry="14" fill="rgba(17,17,19,0.12)" />
+
+            <!-- Cena Rive (Node [2] + Node [3] -> translate(250,250) scale(3.43)) -->
+            <g transform="translate(250, 250) scale(3.43)">
+              <!-- Ordem Z de trás para frente (inversa da lista de filhos do Rive) -->
+              <g clip-path="url(#rive-pocket-clip)">
+                <!-- [46] Retângulo vermelho direito -->
+                <g id="rive-red-rect-shape" transform="translate(20.9515, 11.4458) scale(1, 0.7867)">
+                  <path
+                    d="M -12.986 -19.009 L 13.014 -18.991 L 12.986 19.009 L -13.014 18.991 Z"
+                    fill="url(#rive-redrect-grad)"
+                  />
+                </g>
+
+                <!-- [37] Círculo vermelho saltitante -->
+                <g id="rive-red-circle-shape" transform="translate(-21, 12)">
+                  <path
+                    id="rive-red-circle-path"
+                    d="M -13.000 0.000 C -13.000 -7.180 -7.180 -13.000 0.000 -13.000 C 7.180 -13.000 13.000 -7.180 13.000 0.000 C 13.000 7.180 7.180 13.000 0.000 13.000 C -7.180 13.000 -13.000 7.180 -13.000 0.000 Z"
+                    fill="url(#rive-circle-grad)"
+                    transform="translate(0, 0)"
+                  />
+                </g>
+
+                <!-- [27] Bloco escuro central -->
+                <g id="rive-dark-bar-shape" transform="translate(-2.569, 15.5)">
+                  <path
+                    d="M -12.985 -19.009 L 8.015 -18.994 C 10.776 -18.993 13.013 -16.752 13.011 -13.991 L 12.987 19.009 L -13.013 18.991 Z"
+                    fill="url(#rive-dark-grad)"
+                  />
+                </g>
+
+                <!-- [16] Bloco azul esquerdo -->
+                <g id="rive-blue-block-shape" transform="translate(-20.929, 1.833)">
+                  <path
+                    id="rive-blue-block-path"
+                    d="M -9.419 -19.250 L 13.014 -19.234 L 12.986 19.252 L -13.014 19.234 L -12.989 -15.686 C -12.987 -17.656 -11.389 -19.252 -9.419 -19.250 Z"
+                    fill="url(#rive-blue-grad)"
+                    transform="translate(0, 11.3895) scale(1, 0.8644)"
+                  />
+                </g>
+              </g>
+
+              <!-- [5] Bolso frontal em U (estático, sempre na frente) -->
+              <path
+                id="rive-pocket"
+                d="M 34.110 -28.510 L 34.110 3.510 C 34.110 17.317 22.917 28.510 9.110 28.510 L -9.110 28.510 C -22.917 28.510 -34.110 17.317 -34.110 3.510 L -34.110 -28.510 Z"
+                fill="url(#rive-pocket-grad)"
+                transform="translate(0, 24.95)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Hero Logo Timeline Progress Bar -->
+        <div class="mt-3 w-36 sm:w-44" aria-hidden="true">
+          <div class="h-1 w-full rounded-full bg-obsidian/10 overflow-hidden">
+            <div id="hero-logo-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-cobalt via-obsidian to-terracotta"></div>
+          </div>
+        </div>
+
+        <!-- Scroll Cue -->
+        <a
+          id="hero-scroll-cue"
+          href="#sec-planilha"
+          class="group mt-4 flex flex-col items-center gap-2 text-[11px] font-bold text-obsidian/70 hover:text-terracotta transition-all duration-500"
+        >
+          <span class="w-5 h-8 rounded-full border-2 border-obsidian/40 group-hover:border-terracotta flex justify-center pt-1.5 transition-colors" aria-hidden="true">
+            <span class="animate-mouse-wheel w-1 h-1.5 rounded-full bg-terracotta"></span>
+          </span>
+          <span id="hero-scroll-cue-text">Continue rolando para animar</span>
+        </a>
+
+        <!-- App Store Download Button -->
+        <a
+          href="#app-store"
+          class="app-store-btn mt-5 w-full max-w-[270px] sm:max-w-[290px] inline-flex items-center justify-center gap-3 rounded-xl bg-[#0B0B0D] hover:bg-[#1E1E22] text-white border border-obsidian/15 px-6 py-3.5 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+          aria-label="Baixar na App Store"
+        >
+          <svg class="w-6 h-6 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.53 2.72-1.3z" />
+          </svg>
+          <span class="flex flex-col text-left leading-none">
+            <span class="text-[10.5px] font-medium text-white/75 tracking-tight">Baixar na</span>
+            <span class="text-[17px] font-extrabold tracking-tight mt-0.5">App Store</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 1: SCREENS 1 & 2 (CREAM + HALFTONE)
+         "Sua planilha Financeira virou App" / "Vencimentos"
+         ============================================ -->
+    <section id="sec-planilha" class="relative bg-cream text-obsidian py-20 sm:py-28 px-4 sm:px-6 overflow-hidden border-t border-obsidian/8">
+      <!-- Subtle Red Halftone Dot Matrix (inspired by Screen 2) -->
+      <div class="red-halftone pointer-events-none absolute -right-12 bottom-0 w-72 h-72 rounded-full opacity-75"></div>
+      <div class="red-halftone pointer-events-none absolute -left-16 top-16 w-52 h-52 rounded-full opacity-45"></div>
+
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-5 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-terracotta/10 border border-terracotta/20 text-xs font-bold text-terracotta">
+            01 • Dashboard &amp; Vencimentos
+          </div>
+
+          <h2 class="relative text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Organize seus gastos e seja lembrado de
+            <span class="relative inline-block px-1 mt-1 text-terracotta">
+              Vencimentos
+              <!-- Hand-drawn SVG marker loop animated on scroll -->
+              <svg
+                class="pointer-events-none absolute -inset-x-3 -inset-y-2 w-[calc(100%+24px)] h-[calc(100%+16px)] overflow-visible"
+                viewBox="0 0 220 68"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  id="draw-vencimentos-path"
+                  d="M192,16 C158,3 42,2 14,22 C-8,38 18,62 96,62 C178,62 216,44 210,24 C205,11 168,8 132,12"
+                  stroke="#A42B1B"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="100"
+                />
+              </svg>
+            </span>
+            <span class="hidden lg:block pointer-events-none absolute left-[92%] xl:left-[88%] bottom-0 translate-y-2 w-40 xl:w-48 z-20" aria-hidden="true">
+              <svg class="w-full h-16 overflow-visible" viewBox="0 0 190 64" fill="none">
+                <path
+                  id="draw-arrow-path"
+                  d="M6,14 C62,20 120,30 174,44 M156,31 L176,45 L154,52"
+                  stroke="#A42B1B"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="100"
+                />
+              </svg>
+            </span>
+          </h2>
+
+          <p class="mt-6 text-lg font-semibold text-obsidian/70">
+            Muito melhor que sua planilha né?
+          </p>
+
+          <p class="mt-3 text-base text-obsidian/65 leading-relaxed">
+            Acompanhe <strong>Total do Mês</strong>, <strong>Ganhos</strong>, <strong>Gastos</strong>, <strong>Saldo Positivo</strong> e as próximas contas pendentes em uma interface limpa — nos temas claro ou escuro.
+          </p>
+
+          <!-- Interactive Theme Toggle -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="btn-toggle-phone-theme"
+              class="inline-flex items-center gap-2 rounded-full bg-obsidian text-cream text-xs font-extrabold px-4 py-2.5 shadow hover:bg-cobalt transition cursor-pointer active:scale-95"
+            >
+              <span id="theme-toggle-icon">☀</span>
+              <span id="theme-toggle-label">Tema Claro • Ver Escuro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Phone Showcase (Real App Light & Dark Theme) -->
+        <div class="lg:col-span-7 flex justify-center lg:justify-end">
+          <div class="reveal-phone-right w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el relative w-full" data-speed="-0.06">
+              <!-- Floating mini pill card -->
+              <div
+                class="parallax-el hidden sm:flex absolute -left-14 bottom-16 z-20 items-center gap-2.5 bg-cream-soft border border-obsidian/10 rounded-2xl px-3.5 py-2.5 shadow-xl"
+                data-speed="0.1"
+              >
+                <span class="w-8 h-8 rounded-xl bg-sage-light text-sage flex items-center justify-center text-sm font-black">↑</span>
+                <div>
+                  <p class="text-[9.5px] font-bold uppercase tracking-wider text-obsidian/55">Saldo Positivo</p>
+                  <p id="dash-floating-total" class="text-xs font-mono font-extrabold text-sage privacy-val">R$ 8.480,00</p>
+                </div>
+              </div>
+
+              <!-- Phone Hardware Frame -->
+              <div class="phone-frame rotate-[1.4deg] hover:rotate-0 transition-transform duration-500">
+                <div id="dash-phone-screen" class="phone-screen app-themed-phone relative">
+                  <!-- Animated Radial Theme Ripple Overlay -->
+                  <div id="dash-theme-ripple" class="theme-ripple-overlay" aria-hidden="true"></div>
+
+                  <div
+                    id="dash-split-layer"
+                    class="p-3.5 pt-2.5 flex-1 flex flex-col relative z-10"
+                  >
+                    <!-- Status bar -->
+                    <div class="flex items-center justify-between text-[11px] font-bold px-2 mb-2.5">
+                      <span class="w-9">13:31</span>
+                      <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                      <span class="w-9" aria-hidden="true"></span>
+                    </div>
+
+                    <!-- Greeting row -->
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-[15px] font-extrabold tracking-tight">Olá, And</span>
+                          <span class="app-pro-badge text-[8px] font-extrabold px-1.5 py-0.5 rounded-md leading-none">PRO</span>
+                        </div>
+                        <p class="app-muted text-[9.5px] font-semibold">Resumo Financeiro Mensal</p>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          id="btn-phone-eye"
+                          aria-label="Ocultar valores"
+                          class="w-7 h-7 rounded-[10px] bg-[#294CBA] text-white flex items-center justify-center shadow-sm cursor-pointer active:scale-95 transition"
+                        >
+                          <span id="phone-eye-icon" class="material-icons-round text-[15px]" aria-hidden="true">visibility</span>
+                        </button>
+                        <button
+                          type="button"
+                          id="btn-phone-theme-quick"
+                          aria-label="Alternar tema claro ou escuro"
+                          title="Alternar tema Claro / Escuro"
+                          class="w-7 h-7 rounded-[10px] bg-[#294CBA] text-white flex items-center justify-center shadow-sm cursor-pointer active:scale-95 transition"
+                        >
+                          <span class="material-icons-round text-[15px]" aria-hidden="true">more_vert</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Month selector pill -->
+                    <div class="app-pill mt-2.5 flex items-center justify-between rounded-full px-3 py-1.5 text-[11px] font-bold">
+                      <button type="button" id="btn-month-prev" aria-label="Mês anterior" class="px-1 opacity-70 hover:opacity-100 cursor-pointer">&lt;</button>
+                      <span id="dash-month-label">Dezembro 2026</span>
+                      <button type="button" id="btn-month-next" aria-label="Próximo mês" class="px-1 opacity-70 hover:opacity-100 cursor-pointer">&gt;</button>
+                    </div>
+
+                    <!-- Main Total Card -->
+                    <div class="app-card mt-2.5 rounded-2xl p-3">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[9px] font-bold uppercase tracking-wider">TOTAL DO MÊS</span>
+                        <span class="app-pos-badge text-[8.5px] font-extrabold px-2 py-0.5 rounded-full">Saldo Positivo</span>
+                      </div>
+                      <p id="dash-total-val" class="app-green mt-1 text-[22px] leading-tight font-mono font-extrabold tracking-tight privacy-val">
+                        R$ 8.480,00
+                      </p>
+                      <div class="app-divider border-t my-2"></div>
+                      <div class="grid grid-cols-2 gap-2 text-[9.5px]">
+                        <div class="app-divider border-r pr-2">
+                          <span class="app-muted block">Ganhos Totais</span>
+                          <span id="dash-income-val" class="app-green font-mono font-bold privacy-val">+ R$ 6.800,00</span>
+                        </div>
+                        <div class="pl-1">
+                          <span class="app-muted block">Gastos Totais</span>
+                          <span id="dash-expense-val" class="app-red font-mono font-bold privacy-val">- R$ 3.120,00</span>
+                        </div>
+                      </div>
+                      <div id="dash-prev-balance-pill" class="app-subpill mt-2 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[9px] font-semibold">
+                        <span class="flex items-center gap-1.5">
+                          <span class="material-icons-round text-[13px] shrink-0" aria-hidden="true">history</span>
+                          <span>Saldo do mês anterior</span>
+                        </span>
+                        <span id="dash-prev-balance-val" class="app-green font-mono font-bold privacy-val">+ R$ 4.800,00</span>
+                      </div>
+                    </div>
+
+                    <!-- Controle por Categoria (from reference app screens) -->
+                    <div class="mt-2.5">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-extrabold">Controle por Categoria</span>
+                        <span class="app-accent-link text-[9px] font-bold">Gerenciar</span>
+                      </div>
+                      <div class="app-card rounded-2xl p-2.5">
+                        <div class="flex items-center justify-between">
+                          <span class="text-[10.5px] font-bold flex items-center gap-1.5">
+                            <span id="dash-cat-emoji" class="material-icons-round text-[16px] shrink-0" style="color: #FF5C9A;" aria-hidden="true">celebration</span>
+                            <span id="dash-cat-name">Lazer/Entretenimento</span>
+                          </span>
+                          <span class="app-muted material-icons-round text-[15px] shrink-0" aria-hidden="true">delete_outline</span>
+                        </div>
+                        <div class="app-track mt-1.5 w-full h-1.5 rounded-full overflow-hidden">
+                          <div id="dash-cat-bar" class="h-full bg-[#148456] rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                        </div>
+                        <div class="mt-1.5 flex items-center justify-between text-[8.5px] font-mono font-bold tabular-nums">
+                          <span id="dash-cat-spent" class="app-muted">Gasto: R$ 484,70 / R$ 1.500,00</span>
+                          <span id="dash-cat-pct" class="app-green">32% usado</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Upcoming Bills Section -->
+                    <div class="mt-2.5 flex-1">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-extrabold">Próximas Contas</span>
+                        <span id="pending-bills-count" class="app-accent-link text-[9px] font-bold">2 pendente(s)</span>
+                      </div>
+
+                      <div class="space-y-1.5">
+                        <button
+                          type="button"
+                          data-bill="rent"
+                          data-bill-idx="0"
+                          class="bill-item app-card w-full text-left rounded-xl px-2.5 py-2 flex items-center justify-between hover:opacity-95 cursor-pointer"
+                        >
+                          <div class="flex items-center gap-2">
+                            <span class="bill-title text-[11px] font-extrabold leading-tight">Aluguel</span>
+                            <span class="bill-cat app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5"><span class="material-icons-round text-[10px]" aria-hidden="true">home</span><span>Moradia</span></span>
+                            <span class="bill-due app-chip app-accent-link text-[8px] font-bold px-1.5 py-0.5 rounded-full">Hoje</span>
+                          </div>
+                          <span class="bill-status-badge text-[8.5px] font-extrabold app-accent-link">Pendente</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          data-bill="internet"
+                          data-bill-idx="1"
+                          class="bill-item app-card w-full text-left rounded-xl px-2.5 py-2 flex items-center justify-between hover:opacity-95 cursor-pointer"
+                        >
+                          <div class="flex items-center gap-2">
+                            <span class="bill-title text-[11px] font-extrabold leading-tight">Internet</span>
+                            <span class="bill-cat app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5"><span class="material-icons-round text-[10px]" aria-hidden="true">home</span><span>Casa</span></span>
+                            <span class="bill-due app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full">Em 2 dias</span>
+                          </div>
+                          <span class="bill-status-badge text-[8.5px] font-extrabold app-accent-link">Pendente</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Floating Action Button (+ Novo Lançamento) -->
+                    <button
+                      type="button"
+                      id="btn-dash-fab"
+                      class="app-fab self-end mt-2 mb-1.5 inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[9.5px] font-extrabold shadow-md cursor-pointer active:scale-95"
+                    >
+                      <span>+</span>
+                      <span>Novo Lançamento</span>
+                    </button>
+
+                    <!-- Floating Glass Bottom Tab Navigation -->
+                    <div class="app-nav rounded-2xl px-1.5 py-1.5 flex items-center justify-around text-[8.5px] font-bold">
+                      <span class="flex flex-col items-center gap-0.5">
+                        <span class="app-nav-active px-3 py-1 rounded-xl flex items-center justify-center">
+                          <span class="material-icons-round text-[15px]" aria-hidden="true">home</span>
+                        </span>
+                        <span>Home</span>
+                      </span>
+                      <span class="app-nav-inactive flex flex-col items-center gap-0.5 py-1">
+                        <span class="material-icons-round text-[15px]" aria-hidden="true">receipt_long</span>
+                        <span>Lançamentos</span>
+                      </span>
+                      <span class="app-nav-inactive flex flex-col items-center gap-0.5 py-1">
+                        <span class="material-icons-round text-[15px]" aria-hidden="true">auto_graph</span>
+                        <span>Histórico</span>
+                      </span>
+                      <span class="app-nav-inactive flex flex-col items-center gap-0.5 py-1">
+                        <span class="material-icons-round text-[15px]" aria-hidden="true">settings</span>
+                        <span>Ajustes</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 2: SCREEN 3 (ROYAL BLUE)
+         "Nunca mais esqueça de pagar um boleto"
+         ============================================ -->
+    <section id="sec-lembretes" class="relative bg-cobalt cobalt-subtle-grid text-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <svg class="parallax-el pointer-events-none absolute -bottom-12 left-8 w-56 h-56 text-white/[0.06]" data-speed="-0.12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a2 2 0 00-2 2v.3C7.03 5.06 5 7.77 5 11v5l-2 2v1h18v-1l-2-2v-5c0-3.23-2.03-5.94-5-6.7V4a2 2 0 00-2-2zm0 20a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22z" />
+      </svg>
+
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Phone Mockup Left -->
+        <div class="lg:col-span-6 order-2 lg:order-1 flex justify-center">
+          <div class="reveal-phone-left w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.05">
+              <div class="phone-frame -rotate-[1.5deg] hover:rotate-0 transition-transform duration-500">
+                <div class="phone-screen bg-[#DDD4C7] text-obsidian p-4 pt-3">
+                  <!-- Status bar -->
+                  <div class="flex items-center justify-between text-[11px] font-bold px-2 mb-3">
+                    <span class="w-9">09:00</span>
+                    <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                    <span class="w-9" aria-hidden="true"></span>
+                  </div>
+
+                  <!-- Header Card -->
+                  <div class="phone-step-reveal bg-[#F6F3EC] rounded-2xl p-3.5 shadow-sm border border-obsidian/5" style="--i: 0">
+                    <h3 class="text-sm font-extrabold text-obsidian">Lembretes de Vencimento</h3>
+                    <p class="text-[10px] text-obsidian/60">Ativo para todos os gastos pendentes</p>
+                  </div>
+
+                  <!-- Days Selector Card -->
+                  <div class="phone-step-reveal bg-[#F6F3EC] rounded-2xl p-3.5 shadow-sm border border-obsidian/5 mt-3" style="--i: 1">
+                    <p class="text-[11px] font-extrabold text-obsidian">Quantos dias antes do vencimento?</p>
+                    <p class="text-[9.5px] text-obsidian/55 mt-0.5">Escolha com quantos dias de antecedência deseja receber o alerta.</p>
+
+                    <div class="mt-3 flex items-center justify-between bg-white rounded-xl border border-obsidian/10 px-2 py-2">
+                      <button
+                        type="button"
+                        id="btn-days-minus"
+                        class="w-7 h-7 rounded-full bg-obsidian/6 hover:bg-obsidian hover:text-cream font-bold flex items-center justify-center transition cursor-pointer"
+                        aria-label="Diminuir dias"
+                      >&minus;</button>
+                      <span id="reminder-days-label" class="text-xs font-extrabold text-terracotta">1 dia antes</span>
+                      <button
+                        type="button"
+                        id="btn-days-plus"
+                        class="w-7 h-7 rounded-full bg-obsidian/6 hover:bg-obsidian hover:text-cream font-bold flex items-center justify-center transition cursor-pointer"
+                        aria-label="Aumentar dias"
+                      >+</button>
+                    </div>
+
+                    <div class="mt-2.5 grid grid-cols-7 gap-1">
+                      <button type="button" data-days="1" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-terracotta text-cream border-terracotta">1d</button>
+                      <button type="button" data-days="2" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-white text-obsidian/70 border-obsidian/15">2d</button>
+                      <button type="button" data-days="3" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-white text-obsidian/70 border-obsidian/15">3d</button>
+                      <button type="button" data-days="4" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-white text-obsidian/70 border-obsidian/15">4d</button>
+                      <button type="button" data-days="5" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-white text-obsidian/70 border-obsidian/15">5d</button>
+                      <button type="button" data-days="6" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-white text-obsidian/70 border-obsidian/15">6d</button>
+                      <button type="button" data-days="7" class="day-chip text-[9.5px] font-bold py-1 text-center whitespace-nowrap rounded-full border transition cursor-pointer bg-white text-obsidian/70 border-obsidian/15">7d</button>
+                    </div>
+                  </div>
+
+                  <!-- Time Picker Card -->
+                  <div class="phone-step-reveal bg-[#F6F3EC] rounded-2xl p-3.5 shadow-sm border border-obsidian/5 mt-3 flex items-center justify-between gap-2" style="--i: 2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-cobalt/12 text-cobalt flex items-center justify-center">
+                        <span class="material-icons-round text-[17px]" aria-hidden="true">access_time_filled</span>
+                      </span>
+                      <div>
+                        <p class="text-[11px] font-extrabold">Horário da Notificação</p>
+                        <p class="text-[9.5px] text-obsidian/55">Toque para escolher a hora</p>
+                      </div>
+                    </div>
+                    <input
+                      type="time"
+                      id="reminder-time-input"
+                      value="09:00"
+                      class="rounded-xl bg-white border border-obsidian/15 px-2 py-1 text-[11px] font-mono font-bold text-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta"
+                    />
+                  </div>
+
+                  <!-- Preview Note -->
+                  <div class="phone-step-reveal mt-3 rounded-xl bg-white/75 border border-obsidian/5 px-3 py-2.5 flex items-center gap-2 text-[10px] text-obsidian/75 leading-snug" style="--i: 3">
+                    <span class="text-terracotta shrink-0">
+                      <span class="material-icons-round text-[16px]" aria-hidden="true">notifications_active</span>
+                    </span>
+                    <span id="reminder-preview-text">Você será lembrado <strong>1 dia antes</strong> do vencimento de qualquer gasto não pago, às <strong>09:00</strong>.</span>
+                  </div>
+
+                  <!-- Save CTA -->
+                  <button
+                    type="button"
+                    id="btn-save-reminder"
+                    class="phone-step-reveal mt-auto pt-3 w-full cursor-pointer"
+                    style="--i: 4"
+                  >
+                    <span class="flex items-center justify-center gap-2 w-full bg-terracotta hover:bg-terracotta-deep text-cream text-xs font-extrabold py-3 rounded-xl shadow-md transition active:scale-[0.98]">
+                      <span class="material-icons-round text-[16px]" aria-hidden="true">check</span>
+                      Salvar Configurações
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Right -->
+        <div class="lg:col-span-6 order-1 lg:order-2 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
+            <span class="bell-wiggle-on-reveal material-icons-round text-[15px]" aria-hidden="true">notifications_active</span>
+            02 • Lembretes Inteligentes
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Nunca mais esqueça de pagar um boleto
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-blue-100">
+            Agora você sempre vai ser avisado.
+          </p>
+          <p class="mt-4 text-base text-white/80 leading-relaxed max-w-lg">
+            Configure quantos dias antes quer receber alertas (<strong>de 1 até 30 dias</strong>) e defina o melhor horário para não deixar nenhum pagamento passar da data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 3: SCREEN 4 (TERRACOTTA RED)
+         "Criptografado com sua biometria" + Face ID!
+         ============================================ -->
+    <section id="sec-biometria" class="relative bg-terracotta terracotta-subtle-dots text-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Copy Left -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
+            <svg class="w-4 h-4 overflow-visible" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="5" y="11" width="14" height="10" rx="2.5" />
+              <path id="sec3-padlock-shackle" class="padlock-shackle" d="M8 11V8a4 4 0 018 0v3" />
+            </svg>
+            03 • Privacidade &amp; Segurança
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Criptografado com sua biometria
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-orange-100">
+            Para acessar o app e os backups.
+          </p>
+          <p class="mt-4 text-base text-white/80 leading-relaxed max-w-lg">
+            Seus números ficam protegidos com <strong>Face ID</strong> ou a senha do dispositivo. Mesmo se alguém pegar seu celular, suas finanças e arquivos de backup permanecem trancados.
+          </p>
+        </div>
+
+        <!-- Phone Mockup Right (Interactive Face ID Lock Screen) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="reveal-phone-right w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.06">
+              <div class="phone-frame rotate-[1deg] hover:rotate-0 transition-transform duration-500">
+                <div class="phone-screen bg-[#F5F1E9] text-obsidian p-5 pt-3 flex flex-col justify-between">
+                  <!-- Status bar -->
+                  <div class="flex items-center justify-between text-[11px] font-bold px-1">
+                    <span class="w-9">21:19</span>
+                    <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                    <span class="w-9" aria-hidden="true"></span>
+                  </div>
+
+                  <!-- Enhanced Interactive iOS Face ID Authenticator -->
+                  <div class="flex flex-col items-center mt-3">
+                    <button
+                      type="button"
+                      id="faceid-box"
+                      aria-label="Testar animação do Face ID"
+                      class="relative w-24 h-24 rounded-[1.85rem] bg-obsidian flex items-center justify-center shadow-xl overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                    >
+                      <!-- TrueDepth Infrared Dot Matrix -->
+                      <span class="faceid-dots pointer-events-none absolute inset-0" aria-hidden="true"></span>
+
+                      <!-- Glowing Vertical Scan Beam -->
+                      <span class="faceid-beam" aria-hidden="true"></span>
+
+                      <!-- Radial Squircle Progress Ring -->
+                      <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                        <rect x="6" y="6" width="88" height="88" rx="22" stroke="rgba(255,255,255,0.08)" stroke-width="3" />
+                        <rect
+                          id="faceid-progress-ring"
+                          x="6"
+                          y="6"
+                          width="88"
+                          height="88"
+                          rx="22"
+                          stroke="#34d399"
+                          stroke-width="3.4"
+                          stroke-linecap="round"
+                          pathLength="100"
+                        />
+                      </svg>
+
+                      <!-- Layered Face ID Vector (Brackets + Face + Checkmark Morph) -->
+                      <svg id="faceid-icon" class="relative z-10 w-12 h-12" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g class="faceid-brackets" stroke="#e2e8f0" stroke-width="4">
+                          <path d="M12 22V16a4 4 0 014-4h6" />
+                          <path d="M42 12h6a4 4 0 014 4v6" />
+                          <path d="M52 42v6a4 4 0 01-4 4h-6" />
+                          <path d="M22 52h-6a4 4 0 01-4-4v-6" />
+                        </g>
+                        <g class="faceid-features" stroke="#e2e8f0" stroke-width="3.8">
+                          <path d="M23 23v6" />
+                          <path d="M41 23v6" />
+                          <path d="M32 23v11a2 2 0 01-2 2h-1" />
+                          <path d="M22 41c2.5 3.6 6 5.2 10 5.2s7.5-1.6 10-5.2" />
+                        </g>
+                        <path
+                          class="faceid-check"
+                          d="M20 33.5l8 8 16.5-17.5"
+                          stroke="#34d399"
+                          stroke-width="5"
+                          pathLength="100"
+                        />
+                      </svg>
+                    </button>
+
+                    <!-- Live Face ID status chip -->
+                    <span
+                      id="faceid-stage-badge"
+                      class="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-obsidian/8 px-3 py-1 text-[10px] font-extrabold text-obsidian/70 transition-colors"
+                    >
+                      <span id="faceid-stage-dot" class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                      <span id="faceid-stage-text">Bloqueado</span>
+                    </span>
+                  </div>
+
+                  <!-- Iconic pocket logo in center of lock screen -->
+                  <div class="flex flex-col items-center my-3">
+                    <img
+                      id="lockscreen-logo"
+                      src="assets/images/app_icon_dark.png"
+                      alt="Logo Resumo Financeiro"
+                      class="w-28 h-28 object-contain transition-transform duration-500"
+                    />
+                    <h3 id="lock-status-title" class="mt-2 text-sm font-extrabold text-obsidian text-center">Resumo Financeiro bloqueado</h3>
+                    <p id="lock-status-desc" class="mt-1 text-[10.5px] text-obsidian/60 text-center max-w-[210px] leading-snug">
+                      Use o Face ID ou a senha do dispositivo para desbloquear.
+                    </p>
+                  </div>
+
+                  <!-- Unlock Action Button -->
+                  <button
+                    type="button"
+                    id="btn-unlock-biometry"
+                    class="w-full flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-deep text-cream text-xs font-extrabold py-3 rounded-xl shadow-md transition cursor-pointer active:scale-[0.98]"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2" />
+                    </svg>
+                    <span id="unlock-btn-label">Desbloquear</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 4: SCREEN 5 (ROYAL BLUE)
+         "Categorize seus gastos"
+         ============================================ -->
+    <section id="sec-categorias" class="relative bg-cobalt cobalt-subtle-grid text-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Phone Mockup Left -->
+        <div class="lg:col-span-6 order-2 lg:order-1 flex justify-center">
+          <div class="reveal-phone-left w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.05">
+              <div class="phone-frame -rotate-[1deg] hover:rotate-0 transition-transform duration-500">
+                <div id="cat-phone-screen" class="phone-screen app-themed-phone p-4 pt-3">
+                  <!-- Status bar -->
+                  <div class="flex items-center justify-between text-[11px] font-bold px-2 mb-3">
+                    <span class="w-9">18:09</span>
+                    <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                    <span class="w-9" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h3 class="text-sm font-extrabold">Controle por Categoria</h3>
+                      <p class="app-muted text-[9.5px]">Limites definidos para este mês</p>
+                    </div>
+                    <span class="app-accent-link text-[10px] font-bold">Gerenciar</span>
+                  </div>
+
+                  <!-- Category Card 1: Alimentação -->
+                  <div class="phone-step-reveal app-card mt-3 rounded-2xl p-3 shadow-sm" style="--i: 0">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="flex items-center gap-1.5 text-xs font-extrabold">
+                        <span class="w-6 h-6 rounded-lg bg-[#148456]/15 text-[#148456] flex items-center justify-center">
+                          <span class="material-icons-round text-[14px]" aria-hidden="true">restaurant</span>
+                        </span>
+                        Alimentação
+                      </span>
+                      <button
+                        type="button"
+                        id="btn-add-food"
+                        class="text-[9.5px] font-bold bg-[#148456]/15 app-green px-2 py-0.5 rounded-full hover:bg-[#148456] hover:text-white transition cursor-pointer"
+                      >+ R$ 50</button>
+                    </div>
+                    <div class="app-track w-full h-2 rounded-full overflow-hidden">
+                      <div id="bar-food" class="h-full bg-[#148456] rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-1.5 flex items-center justify-between text-[9.5px] font-mono font-bold tabular-nums">
+                      <span id="text-food-val" class="app-muted">Gasto: R$ 450,00 / R$ 950,00</span>
+                      <span id="text-food-pct" class="app-green">47% usado</span>
+                    </div>
+                  </div>
+
+                  <!-- Category Card 2: Moradia -->
+                  <div class="phone-step-reveal app-card mt-2.5 rounded-2xl p-3 shadow-sm" style="--i: 1">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="flex items-center gap-1.5 text-xs font-extrabold">
+                        <span class="w-6 h-6 rounded-lg bg-[#294CBA]/15 text-[#294CBA] flex items-center justify-center">
+                          <span class="material-icons-round text-[14px]" aria-hidden="true">home</span>
+                        </span>
+                        Moradia
+                      </span>
+                      <button
+                        type="button"
+                        id="btn-add-home"
+                        class="text-[9.5px] font-bold bg-[#294CBA]/15 text-[#294CBA] px-2 py-0.5 rounded-full hover:bg-[#294CBA] hover:text-white transition cursor-pointer"
+                      >+ R$ 50</button>
+                    </div>
+                    <div class="app-track w-full h-2 rounded-full overflow-hidden">
+                      <div id="bar-home" class="h-full bg-[#294CBA] rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-1.5 flex items-center justify-between text-[9.5px] font-mono font-bold tabular-nums">
+                      <span id="text-home-val" class="app-muted">Gasto: R$ 460,00 / R$ 1.000,00</span>
+                      <span id="text-home-pct" class="text-[#294CBA]">46% usado</span>
+                    </div>
+                  </div>
+
+                  <!-- Donut Analysis Card -->
+                  <div class="phone-step-reveal app-card mt-3 rounded-2xl p-3 shadow-sm flex-1 flex flex-col justify-between" style="--i: 2">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <p class="text-xs font-extrabold">Análise de Gastos</p>
+                        <p class="app-muted text-[9.5px]">Distribuição visual do mês</p>
+                      </div>
+                      <span id="text-cat-total" class="app-muted text-[10px] font-mono font-bold">Total: R$ 910,00</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 my-auto pt-3">
+                      <svg viewBox="0 0 100 100" class="w-28 h-28 shrink-0 -rotate-90" aria-hidden="true">
+                        <circle cx="50" cy="50" r="36" fill="none" stroke="var(--app-donut-track)" stroke-width="14" />
+                        <circle
+                          id="donut-food"
+                          cx="50"
+                          cy="50"
+                          r="36"
+                          fill="none"
+                          stroke="#148456"
+                          stroke-width="14"
+                          pathLength="100"
+                          stroke-dasharray="0 100"
+                          class="transition-all duration-700"
+                        />
+                        <circle
+                          id="donut-home"
+                          cx="50"
+                          cy="50"
+                          r="36"
+                          fill="none"
+                          stroke="#294CBA"
+                          stroke-width="14"
+                          pathLength="100"
+                          stroke-dasharray="0 100"
+                          stroke-dashoffset="0"
+                          class="transition-all duration-700"
+                        />
+                      </svg>
+                      <div class="space-y-2 text-[10.5px] font-bold flex-1">
+                        <div class="flex items-center justify-between">
+                          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#148456]"></span>Alimentação</span>
+                          <span id="donut-food-pct" class="font-mono">49%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#294CBA]"></span>Moradia</span>
+                          <span id="donut-home-pct" class="font-mono">51%</span>
+                        </div>
+                        <button type="button" id="btn-reset-categories" class="app-accent-link text-[9.5px] underline hover:opacity-75 pt-1 cursor-pointer">
+                          Resetar valores
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Right -->
+        <div class="lg:col-span-6 order-1 lg:order-2 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
+            04 • Limites &amp; Orçamento
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Categorize seus gastos
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-blue-100">
+            Mantenha tudo sob controle.
+          </p>
+          <p class="mt-4 text-base text-white/80 leading-relaxed max-w-lg">
+            Defina tetos mensais por categoria e visualize na hora o percentual já consumido. Toque em <strong>+ R$ 50</strong> no celular ao lado para ver as barras e o gráfico de rosca recalcularem ao vivo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 5: SCREEN 6 (CREAM)
+         "Adicione Widgets"
+         ============================================ -->
+    <section id="sec-widgets" class="relative bg-cream text-obsidian py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Copy Left -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-cobalt/10 border border-cobalt/20 text-xs font-bold text-cobalt">
+            05 • Tela Inicial do iPhone
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-cobalt">
+            Adicione Widgets
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-obsidian/80">
+            Faça o registro rápido com um toque, diretamente na sua tela inicial.
+          </p>
+          <p class="mt-4 text-base text-obsidian/65 leading-relaxed max-w-lg">
+            Escolha entre o atalho direto de <strong>Gasto / Ganho</strong> por categoria ou o widget de valores rápidos (<strong>+R$10, +R$20, +R$50, +R$100</strong>) para lançar em segundos sem sequer abrir o app.
+          </p>
+        </div>
+
+        <!-- Phone Mockup Right (iOS Home Screen with BOTH widgets!) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="reveal-phone-right w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.06">
+              <div class="phone-frame rotate-[1.2deg] hover:rotate-0 transition-transform duration-500">
+                <div class="phone-screen bg-gradient-to-b from-[#0E2878] via-[#123396] to-[#0B1E5C] text-cream p-4 pt-3 relative">
+                  <!-- Status Bar -->
+                  <div class="flex items-center justify-between text-[11px] font-bold px-2 mb-5">
+                    <span class="w-9">14:12</span>
+                    <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                    <span class="w-9" aria-hidden="true"></span>
+                  </div>
+
+                  <!-- WIDGET 1: Quick Values + Category Icons + Registrar + Alert Counter (Image 2 & 5) -->
+                  <div class="widget-cascade rounded-[24px] bg-[#DDD8CE] p-2.5 text-[#1B1A18] shadow-xl border border-white/25" style="--i: 0">
+                    <!-- Row 1: Values -->
+                    <div id="w1-val-row" class="grid grid-cols-4 gap-1.5">
+                      <button type="button" data-wval="10" class="w1-val-btn whitespace-nowrap rounded-[9px] bg-[#ECE7DC] border border-[#2A2825]/70 py-1.5 text-[9.5px] font-extrabold text-[#1B1A18] transition cursor-pointer">+R$10</button>
+                      <button type="button" data-wval="20" class="w1-val-btn whitespace-nowrap rounded-[9px] bg-[#ECE7DC] border border-[#2A2825]/70 py-1.5 text-[9.5px] font-extrabold text-[#1B1A18] transition cursor-pointer">+R$20</button>
+                      <button type="button" data-wval="50" class="w1-val-btn whitespace-nowrap rounded-[9px] bg-[#ECE7DC] border border-[#2A2825]/70 py-1.5 text-[9.5px] font-extrabold text-[#1B1A18] transition cursor-pointer">+R$50</button>
+                      <button type="button" data-wval="100" class="w1-val-btn whitespace-nowrap rounded-[9px] bg-[#ECE7DC] border border-[#2A2825]/70 py-1.5 text-[9.5px] font-extrabold text-[#1B1A18] transition cursor-pointer">+R$100</button>
+                    </div>
+
+                    <!-- Row 2: Colored Category Icons -->
+                    <div id="w1-cat-row" class="mt-1.5 grid grid-cols-4 gap-1.5">
+                      <button type="button" data-wcat="Alimentação" aria-label="Alimentação" title="Alimentação" class="w1-cat-btn rounded-[9px] bg-[#1791A4] border border-[#1B1A18]/75 py-1.5 flex items-center justify-center text-white transition cursor-pointer">
+                        <span class="material-icons-round text-[18px]" aria-hidden="true">restaurant</span>
+                      </button>
+                      <button type="button" data-wcat="Impostos/Taxas" aria-label="Impostos/Taxas" title="Impostos/Taxas" class="w1-cat-btn rounded-[9px] bg-[#2C7D6A] border border-[#1B1A18]/75 py-1.5 flex items-center justify-center text-white transition cursor-pointer">
+                        <span class="material-icons-round text-[18px]" aria-hidden="true">receipt_long</span>
+                      </button>
+                      <button type="button" data-wcat="Lazer/Entretenimento" aria-label="Lazer/Entretenimento" title="Lazer/Entretenimento" class="w1-cat-btn rounded-[9px] bg-[#8C365B] border border-[#1B1A18]/75 py-1.5 flex items-center justify-center text-white transition cursor-pointer">
+                        <span class="material-icons-round text-[18px]" aria-hidden="true">celebration</span>
+                      </button>
+                      <button type="button" data-wcat="Transporte" aria-label="Transporte" title="Transporte" class="w1-cat-btn rounded-[9px] bg-[#915037] border border-[#1B1A18]/75 py-1.5 flex items-center justify-center text-white transition cursor-pointer">
+                        <span class="material-icons-round text-[18px]" aria-hidden="true">directions_car</span>
+                      </button>
+                    </div>
+
+                    <!-- Row 3: GASTO + REGISTRAR + Alert Counter -->
+                    <div class="mt-1.5 flex items-stretch gap-1.5">
+                      <button
+                        type="button"
+                        id="w1-type-btn"
+                        class="shrink-0 rounded-[9px] bg-[#9B3525] border border-[#5A1E15]/70 text-white text-[9.5px] font-extrabold tracking-wide px-2.5 py-2 transition cursor-pointer active:scale-95"
+                      >GASTO</button>
+                      <button
+                        type="button"
+                        id="btn-widget-register"
+                        class="flex-1 rounded-[9px] bg-[#ECE7DC] border border-[#9E998F] text-[#5B5852] text-[9.5px] font-extrabold tracking-[0.06em] py-2 transition cursor-pointer active:scale-[0.98]"
+                      >REGISTRAR</button>
+                      <button
+                        type="button"
+                        id="w1-alert-badge"
+                        class="hidden shrink-0 items-center justify-center gap-1 rounded-[9px] bg-[#E3A93A] border border-[#1B1A18]/80 text-[#1B1A18] px-2 py-2 text-[10px] font-extrabold shadow-sm cursor-pointer active:scale-95"
+                        aria-label="Registros pendentes"
+                      >
+                        <span class="material-icons-round text-[13px] shrink-0" aria-hidden="true">warning</span>
+                        <span id="w1-alert-count">0</span>
+                        <span>&gt;</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="text-center text-[10px] font-medium text-white/90 mt-1.5 mb-3.5">Resumo Financeiro</p>
+
+                  <!-- WIDGET 2: GASTO / GANHO + 4 Category Shortcuts (Image 2) -->
+                  <div class="widget-cascade rounded-[24px] bg-[#DDD8CE] p-2.5 text-[#1B1A18] shadow-xl border border-white/25" style="--i: 1">
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        data-w2type="Gasto"
+                        class="w2-type-btn rounded-[10px] py-2.5 text-[10.5px] font-extrabold tracking-wider border border-[#2A2825]/60 bg-[#ECE7DC] text-[#5E5B55] transition cursor-pointer"
+                      >GASTO</button>
+                      <button
+                        type="button"
+                        data-w2type="Ganho"
+                        class="w2-type-btn rounded-[10px] py-2.5 text-[10.5px] font-extrabold tracking-wider border border-[#0B5435]/70 bg-[#128554] text-white shadow-sm transition cursor-pointer"
+                      >GANHO</button>
+                    </div>
+                    <div id="w2-cat-grid" class="mt-2 grid grid-cols-4 gap-1.5">
+                      <button type="button" data-w2cat="Entradas Eventuais" aria-label="Entradas Eventuais" title="Entradas Eventuais" class="w2-cat-btn rounded-[10px] bg-[#B45CFF] border border-[#1B1A18]/75 h-12 flex items-center justify-center text-white shadow-sm hover:scale-[1.04] active:scale-95 transition cursor-pointer">
+                        <span class="material-icons-round text-[20px]" aria-hidden="true">savings</span>
+                      </button>
+                      <button type="button" data-w2cat="Renda Extra/Variável" aria-label="Renda Extra/Variável" title="Renda Extra/Variável" class="w2-cat-btn rounded-[10px] bg-[#E89E09] border border-[#1B1A18]/75 h-12 flex items-center justify-center text-white shadow-sm hover:scale-[1.04] active:scale-95 transition cursor-pointer">
+                        <span class="material-icons-round text-[20px]" aria-hidden="true">bolt</span>
+                      </button>
+                      <button type="button" data-w2cat="Rendimentos/Investimentos" aria-label="Rendimentos/Investimentos" title="Rendimentos/Investimentos" class="w2-cat-btn rounded-[10px] bg-[#FF5C9A] border border-[#1B1A18]/75 h-12 flex items-center justify-center text-white shadow-sm hover:scale-[1.04] active:scale-95 transition cursor-pointer">
+                        <span class="material-icons-round text-[20px]" aria-hidden="true">trending_up</span>
+                      </button>
+                      <button type="button" data-w2cat="Benefícios/Bônus" aria-label="Benefícios/Bônus" title="Benefícios/Bônus" class="w2-cat-btn rounded-[10px] bg-[#5C9DFF] border border-[#1B1A18]/75 h-12 flex items-center justify-center text-white shadow-sm hover:scale-[1.04] active:scale-95 transition cursor-pointer">
+                        <span class="material-icons-round text-[20px]" aria-hidden="true">card_giftcard</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="text-center text-[10px] font-medium text-white/90 mt-1.5">Resumo Financeiro</p>
+
+                  <!-- iOS Search Pill -->
+                  <div class="mt-auto pt-4 flex justify-center">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-white/15 backdrop-blur-md border border-white/15 px-3 py-1 text-[9.5px] font-semibold text-white/85">
+                      <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                      </svg>
+                      <span>Buscar</span>
+                    </span>
+                  </div>
+
+                  <!-- QUICK CAPTURE MODAL OVERLAY (Image 3 = Ganho, Image 4 = Gasto) -->
+                  <div
+                    id="widget-quick-capture"
+                    aria-hidden="true"
+                    class="absolute inset-0 z-30 flex flex-col justify-end bg-black/65 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
+                  >
+                    <!-- Dimmed Backdrop (Click to return to Home Screen Widgets) -->
+                    <button
+                      type="button"
+                      id="qc-backdrop-close"
+                      aria-label="Fechar captura rápida"
+                      class="flex-1 w-full cursor-pointer"
+                    ></button>
+
+                    <!-- Bottom Sheet -->
+                    <div
+                      id="qc-sheet"
+                      class="bg-[#D6D1C6] text-[#18181B] rounded-t-[22px] pt-1.5 flex flex-col translate-y-full transition-transform duration-300 ease-out shadow-2xl"
+                    >
+                      <button
+                        type="button"
+                        id="qc-handle-close"
+                        aria-label="Recolher tela de captura rápida"
+                        class="mx-auto w-9 h-1 rounded-full bg-[#18181B]/25 mb-2 cursor-pointer"
+                      ></button>
+
+                      <!-- Sheet Header -->
+                      <div class="px-3.5 flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2">
+                          <span class="w-6 h-6 rounded-[7px] bg-[#A83223] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <span class="material-icons-round text-[15px]" aria-hidden="true">bolt</span>
+                          </span>
+                          <div>
+                            <p class="text-[12.5px] font-extrabold leading-tight">Captura Rápida</p>
+                            <p class="text-[8.5px] text-[#5E5B55] leading-tight mt-0.5">Salve o valor agora e complete os detalhes depois</p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          id="qc-type-badge"
+                          class="shrink-0 rounded-[7px] border px-2 py-0.5 text-[9px] font-bold transition cursor-pointer bg-[#B8DEC9] border-[#148456] text-[#148456]"
+                        >Ganho</button>
+                      </div>
+
+                      <!-- Value Field -->
+                      <div id="qc-val-box" class="mx-3.5 mt-2.5 relative rounded-xl bg-white border border-[#18181B]/25 px-3 py-2.5">
+                        <span
+                          id="qc-val-floating-label"
+                          class="hidden absolute -top-2 left-2.5 bg-[#D6D1C6] px-1 text-[8px] font-semibold text-[#5E5B55] rounded"
+                        >Valor (R$)</span>
+                        <div id="qc-val-display" class="text-[15px] font-bold text-[#6E6A63] flex items-center min-h-[22px]">
+                          Valor (R$)
+                        </div>
+                      </div>
+
+                      <!-- Category Chips -->
+                      <div class="mt-2 px-3.5">
+                        <p class="text-[9px] font-bold text-[#5E5B55] mb-1">Categoria</p>
+                        <div id="qc-cat-chips" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5"></div>
+                      </div>
+
+                      <!-- Optional Name Input -->
+                      <div class="mx-3.5 mt-2">
+                        <input
+                          type="text"
+                          id="qc-name-input"
+                          placeholder="Nome (opcional)"
+                          class="w-full rounded-xl bg-white border border-[#18181B]/20 px-3 py-2 text-[10.5px] font-medium text-[#18181B] placeholder:text-[#6E6A63] focus:outline-none focus:border-[#294CBA]"
+                        />
+                      </div>
+
+                      <!-- Primary & Secondary CTAs -->
+                      <div class="px-3.5 mt-2.5">
+                        <button
+                          type="button"
+                          id="qc-save-btn"
+                          class="w-full rounded-xl bg-[#A83223] hover:bg-[#8E281B] text-white text-[10.5px] font-extrabold py-2.5 flex items-center justify-center gap-1.5 shadow cursor-pointer active:scale-[0.98] transition"
+                        >
+                          <span class="material-icons-round text-[14px]" aria-hidden="true">inbox</span>
+                          <span>Salvar Rascunho</span>
+                        </button>
+                        <button
+                          type="button"
+                          id="qc-complete-btn"
+                          class="w-full text-center text-[9.5px] font-bold text-[#294CBA] py-1.5 mt-1 cursor-pointer hover:underline"
+                        >Completar tudo agora</button>
+                      </div>
+
+                      <!-- Keyboard Accessory Bar (visible in Gasto mode, Image 4) -->
+                      <div id="qc-next-bar" class="hidden mx-2.5 mt-1 rounded-full bg-white px-2.5 py-1 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center gap-2 text-[#8E8E93] text-[10px] font-bold">
+                          <span>^</span>
+                          <span>v</span>
+                        </div>
+                        <button type="button" id="qc-next-btn" class="text-[10px] font-extrabold text-[#A83223] cursor-pointer">Próximo</button>
+                      </div>
+
+                      <!-- iOS Numeric Keypad -->
+                      <div class="bg-[#D5D6DA] p-1.5 pb-2 mt-1.5 grid grid-cols-3 gap-1 text-[#18181B]">
+                        <button type="button" data-key="1" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">1</span>
+                          <span class="block text-[6.5px] tracking-widest text-transparent leading-none mt-0.5">.</span>
+                        </button>
+                        <button type="button" data-key="2" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">2</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">ABC</span>
+                        </button>
+                        <button type="button" data-key="3" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">3</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">DEF</span>
+                        </button>
+                        <button type="button" data-key="4" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">4</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">GHI</span>
+                        </button>
+                        <button type="button" data-key="5" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">5</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">JKL</span>
+                        </button>
+                        <button type="button" data-key="6" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">6</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">MNO</span>
+                        </button>
+                        <button type="button" data-key="7" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">7</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">PQRS</span>
+                        </button>
+                        <button type="button" data-key="8" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">8</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">TUV</span>
+                        </button>
+                        <button type="button" data-key="9" class="qc-key rounded-md bg-white py-1 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">9</span>
+                          <span class="block text-[6.5px] tracking-widest font-bold text-[#555] leading-none mt-0.5">WXYZ</span>
+                        </button>
+                        <div></div>
+                        <button type="button" data-key="0" class="qc-key rounded-md bg-white py-1.5 text-center shadow-[0_1px_0_rgba(0,0,0,0.28)] cursor-pointer active:bg-[#E5E5EA]">
+                          <span class="block text-[13px] font-semibold leading-none">0</span>
+                        </button>
+                        <button type="button" data-key="back" aria-label="Apagar dígito" class="qc-key rounded-md py-1.5 flex items-center justify-center cursor-pointer active:bg-black/10">
+                          <span class="material-icons-round text-[17px]" aria-hidden="true">backspace</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 6: SCREEN 7 (ROYAL BLUE)
+         "Acompanhe de perto sua evolução financeira"
+         ============================================ -->
+    <section id="sec-evolucao" class="relative bg-cobalt cobalt-subtle-grid text-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Phone Mockup Left -->
+        <div class="lg:col-span-6 order-2 lg:order-1 flex justify-center">
+          <div class="reveal-phone-left w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.05">
+              <div class="phone-frame -rotate-[1.2deg] hover:rotate-0 transition-transform duration-500">
+                <div id="evo-phone-screen" class="phone-screen app-themed-phone p-4 pt-3">
+                  <!-- Status bar -->
+                  <div class="flex items-center justify-between text-[11px] font-bold px-2 mb-3">
+                    <span class="w-9">14:22</span>
+                    <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                    <span class="w-9" aria-hidden="true"></span>
+                  </div>
+
+                  <!-- KPI Row -->
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="app-card rounded-2xl p-2.5 shadow-sm">
+                      <span class="app-muted text-[8.5px] font-bold block">Economia Acumulada</span>
+                      <span class="app-green text-xs font-mono font-extrabold">R$ 31.250,00</span>
+                    </div>
+                    <div class="app-card rounded-2xl p-2.5 shadow-sm">
+                      <span class="app-muted text-[8.5px] font-bold block">Gasto no Mês</span>
+                      <span class="app-red text-xs font-mono font-extrabold">R$ 1.500,00</span>
+                    </div>
+                  </div>
+
+                  <!-- Bar Chart Card -->
+                  <div class="app-card mt-3 rounded-2xl p-3.5 shadow-sm flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between">
+                        <p class="text-xs font-extrabold">Evolução Economia Acumulada</p>
+                        <span id="evo-selected-val" class="app-green text-[10px] font-mono font-bold">Abr: R$ 31.250</span>
+                      </div>
+                      <p class="app-muted text-[9.5px]">Saldo acumulado mês a mês (toque nas barras)</p>
+                    </div>
+
+                    <div id="evo-bars-container" class="app-divider mt-4 h-44 flex items-end justify-between gap-2.5 pt-4 border-b pb-1">
+                      <button type="button" class="evo-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 cursor-pointer" data-month="Nov" data-val="R$ 14.200" data-height="36%">
+                        <div class="evo-bar w-full rounded-t-lg bg-[#294CBA]/35 hover:bg-[#294CBA] transition-all duration-700" style="height: 0%"></div>
+                      </button>
+                      <button type="button" class="evo-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 cursor-pointer" data-month="Dez" data-val="R$ 17.850" data-height="46%">
+                        <div class="evo-bar w-full rounded-t-lg bg-[#294CBA]/35 hover:bg-[#294CBA] transition-all duration-700" style="height: 0%"></div>
+                      </button>
+                      <button type="button" class="evo-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 cursor-pointer" data-month="Jan" data-val="R$ 21.100" data-height="57%">
+                        <div class="evo-bar w-full rounded-t-lg bg-[#294CBA]/35 hover:bg-[#294CBA] transition-all duration-700" style="height: 0%"></div>
+                      </button>
+                      <button type="button" class="evo-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 cursor-pointer" data-month="Fev" data-val="R$ 24.400" data-height="68%">
+                        <div class="evo-bar w-full rounded-t-lg bg-[#294CBA]/35 hover:bg-[#294CBA] transition-all duration-700" style="height: 0%"></div>
+                      </button>
+                      <button type="button" class="evo-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 cursor-pointer" data-month="Mar" data-val="R$ 27.900" data-height="80%">
+                        <div class="evo-bar w-full rounded-t-lg bg-[#294CBA]/35 hover:bg-[#294CBA] transition-all duration-700" style="height: 0%"></div>
+                      </button>
+                      <button type="button" class="evo-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 cursor-pointer" data-month="Abr" data-val="R$ 31.250" data-height="94%">
+                        <div class="evo-bar w-full rounded-t-lg bg-[#148456] hover:bg-emerald-700 transition-all duration-700" style="height: 0%"></div>
+                      </button>
+                    </div>
+                    <div class="app-muted flex justify-between text-[9.5px] font-bold pt-1.5 px-1">
+                      <span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span><span class="app-green">Abr</span>
+                    </div>
+
+                    <!-- Mini Expense Sparkline -->
+                    <div class="app-divider mt-3 pt-3 border-t flex items-center justify-between">
+                      <div>
+                        <p class="text-[10.5px] font-extrabold">Evolução Despesas</p>
+                        <p class="app-muted text-[8.5px]">Total de despesas mês a mês</p>
+                      </div>
+                      <svg class="w-20 h-7 app-red" viewBox="0 0 80 28" fill="none">
+                        <path
+                          id="evo-expense-line"
+                          d="M2,18 L18,12 L34,20 L50,14 L64,16 L78,10"
+                          stroke="currentColor"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          pathLength="100"
+                          stroke-dasharray="100"
+                          stroke-dashoffset="100"
+                          class="transition-all duration-1000 ease-out"
+                        />
+                        <circle cx="78" cy="10" r="3" fill="currentColor" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Tabs (Histórico active!) -->
+                  <div class="app-nav mt-3 rounded-2xl px-1.5 py-1.5 flex items-center justify-around text-[8.5px] font-bold">
+                    <span class="app-nav-inactive">Home</span>
+                    <span class="app-nav-inactive">Lançamentos</span>
+                    <span class="app-nav-active px-2.5 py-1 rounded-xl">Histórico</span>
+                    <span class="app-nav-inactive">Ajustes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Right -->
+        <div class="lg:col-span-6 order-1 lg:order-2 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
+            06 • Histórico &amp; Gráficos
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Acompanhe de perto sua evolução financeira
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-blue-100">
+            E fique mais tranquilo para dar o próximo passo.
+          </p>
+          <p class="mt-4 text-base text-white/80 leading-relaxed max-w-lg">
+            Compare sua <strong>Economia Acumulada</strong> mês a mês e acompanhe a curva de despesas em gráficos diretos e fáceis de ler.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 7: SCREEN 8 (TERRACOTTA RED)
+         "Exporte e mande para quem quiser"
+         ============================================ -->
+    <section id="sec-exportar" class="relative bg-terracotta terracotta-subtle-dots text-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Copy Left -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
+            07 • Relatórios em PDF
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Exporte e mande para quem quiser
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-orange-100">
+            Agora suas anotações estarão organizadas.
+          </p>
+          <p class="mt-4 text-base text-white/80 leading-relaxed max-w-lg">
+            Gere relatórios completos em formato <strong>PDF</strong> por período <strong>Mensal, Trimestral ou Anual</strong> e compartilhe em segundos com seu contador, família ou para arquivo pessoal.
+          </p>
+
+          <!-- Decorative PDF File Badge -->
+          <div class="mt-6 inline-flex items-center gap-3 rounded-2xl bg-white/15 border border-white/25 px-4 py-3">
+            <span class="w-10 h-10 rounded-xl bg-white text-terracotta flex items-center justify-center font-black text-xs shadow">PDF</span>
+            <div class="text-left">
+              <p class="text-xs font-extrabold">Exportação instantânea</p>
+              <p class="text-[11px] text-white/75">Escolha período, ano e mês</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Mockup Right (Interactive PDF Export Bottom Sheet!) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="reveal-phone-right w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.06">
+              <div class="phone-frame rotate-[1.2deg] hover:rotate-0 transition-transform duration-500">
+                <div class="phone-screen bg-gradient-to-b from-[#3E3C3A] via-[#343230] to-[#262523] text-obsidian relative flex flex-col justify-end p-0">
+                  <!-- Background clean gray gradient with status bar only -->
+                  <div class="absolute inset-x-0 top-0 p-4 pt-3 pointer-events-none">
+                    <div class="flex items-center justify-between text-[11px] font-bold px-2 text-white/75">
+                      <span class="w-9">16:51</span>
+                      <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                      <span class="w-9" aria-hidden="true"></span>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Bottom Sheet Modal -->
+                  <div class="reveal-sheet relative z-10 bg-cream rounded-t-3xl p-4 pt-3.5 shadow-2xl mt-28">
+                    <div class="w-10 h-1 bg-obsidian/15 rounded-full mx-auto mb-3"></div>
+                    <h3 class="text-sm font-extrabold text-obsidian">Exportar Relatório PDF</h3>
+                    <p class="text-[10px] text-obsidian/55">Selecione o formato e o período desejado</p>
+
+                    <!-- Period Pills -->
+                    <div class="mt-3 grid grid-cols-3 gap-1.5 bg-obsidian/6 p-1 rounded-xl">
+                      <button type="button" data-period="Mensal" class="pdf-period-btn inline-flex items-center justify-center gap-1 rounded-lg py-1.5 text-[9.5px] font-extrabold transition cursor-pointer bg-cobalt text-white shadow">
+                        <span class="material-icons-round text-[12px]" aria-hidden="true">calendar_view_month</span>
+                        <span>Mensal</span>
+                      </button>
+                      <button type="button" data-period="Trimestral" class="pdf-period-btn inline-flex items-center justify-center gap-1 rounded-lg py-1.5 text-[9.5px] font-extrabold transition cursor-pointer text-obsidian/65">
+                        <span class="material-icons-round text-[12px]" aria-hidden="true">date_range</span>
+                        <span>Trimestral</span>
+                      </button>
+                      <button type="button" data-period="Anual" class="pdf-period-btn inline-flex items-center justify-center gap-1 rounded-lg py-1.5 text-[9.5px] font-extrabold transition cursor-pointer text-obsidian/65">
+                        <span class="material-icons-round text-[12px]" aria-hidden="true">calendar_today</span>
+                        <span>Anual</span>
+                      </button>
+                    </div>
+
+                    <!-- Year selector -->
+                    <div class="mt-3 flex items-center justify-between text-[11px] font-bold">
+                      <span class="text-obsidian/60">Ano de Referência</span>
+                      <div class="flex items-center gap-2 bg-white border border-obsidian/10 rounded-full px-2.5 py-1">
+                        <button type="button" id="btn-year-prev" class="cursor-pointer hover:text-cobalt">&lt;</button>
+                        <span id="pdf-year-label" class="font-mono">2026</span>
+                        <button type="button" id="btn-year-next" class="cursor-pointer hover:text-cobalt">&gt;</button>
+                      </div>
+                    </div>
+
+                    <!-- 12-Month Grid (Mensal) -->
+                    <div id="pdf-months-grid" class="mt-3 grid grid-cols-4 gap-1.5">
+                      <button type="button" data-month="Janeiro" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Jan</button>
+                      <button type="button" data-month="Fevereiro" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Fev</button>
+                      <button type="button" data-month="Março" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Mar</button>
+                      <button type="button" data-month="Abril" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Abr</button>
+                      <button type="button" data-month="Maio" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Mai</button>
+                      <button type="button" data-month="Junho" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Jun</button>
+                      <button type="button" data-month="Julho" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Jul</button>
+                      <button type="button" data-month="Agosto" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Ago</button>
+                      <button type="button" data-month="Setembro" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Set</button>
+                      <button type="button" data-month="Outubro" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Out</button>
+                      <button type="button" data-month="Novembro" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-cobalt text-white border border-cobalt cursor-pointer">Nov</button>
+                      <button type="button" data-month="Dezembro" class="pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer">Dez</button>
+                    </div>
+
+                    <!-- Quarter Selection (Trimestral - Image 2) -->
+                    <div id="pdf-quarters-view" class="hidden mt-3 rounded-2xl border border-obsidian/12 bg-black/[0.03] p-2.5">
+                      <p class="text-[10px] font-bold text-obsidian/60 mb-2">Selecione o Trimestre</p>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          data-quarter="1º Trimestre"
+                          data-range="Jan - Mar"
+                          class="pdf-quarter-btn text-left rounded-xl p-2.5 border transition cursor-pointer bg-white text-obsidian border-obsidian/10"
+                        >
+                          <span class="block text-[10.5px] font-extrabold leading-tight">1º Trimestre</span>
+                          <span class="pdf-quarter-range block text-[9px] font-semibold mt-0.5 text-obsidian/55">Jan - Mar</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-quarter="2º Trimestre"
+                          data-range="Abr - Jun"
+                          class="pdf-quarter-btn text-left rounded-xl p-2.5 border transition cursor-pointer bg-white text-obsidian border-obsidian/10"
+                        >
+                          <span class="block text-[10.5px] font-extrabold leading-tight">2º Trimestre</span>
+                          <span class="pdf-quarter-range block text-[9px] font-semibold mt-0.5 text-obsidian/55">Abr - Jun</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-quarter="3º Trimestre"
+                          data-range="Jul - Set"
+                          class="pdf-quarter-btn text-left rounded-xl p-2.5 border transition cursor-pointer bg-white text-obsidian border-obsidian/10"
+                        >
+                          <span class="block text-[10.5px] font-extrabold leading-tight">3º Trimestre</span>
+                          <span class="pdf-quarter-range block text-[9px] font-semibold mt-0.5 text-obsidian/55">Jul - Set</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-quarter="4º Trimestre"
+                          data-range="Out - Dez"
+                          class="pdf-quarter-btn text-left rounded-xl p-2.5 border transition cursor-pointer bg-cobalt text-white border-cobalt shadow-sm"
+                        >
+                          <span class="block text-[10.5px] font-extrabold leading-tight">4º Trimestre</span>
+                          <span class="pdf-quarter-range block text-[9px] font-semibold mt-0.5 text-white/80">Out - Dez</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Annual View (Anual - Image 3) -->
+                    <div id="pdf-annual-view" class="hidden mt-3 rounded-2xl border border-obsidian/12 bg-black/[0.03] p-3 flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-cobalt/12 text-cobalt flex items-center justify-center shrink-0">
+                        <span class="material-icons-round text-[20px]" aria-hidden="true">calendar_today</span>
+                      </span>
+                      <div>
+                        <p id="pdf-annual-title" class="text-[11.5px] font-extrabold text-obsidian">Exercício Completo de 2026</p>
+                        <p class="text-[9.5px] text-obsidian/60 leading-snug mt-0.5">
+                          Consolidado de Janeiro a Dezembro, com balanço anual e evolução mensal detalhada.
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Summary Info Pill -->
+                    <div class="mt-3 rounded-xl border border-obsidian/12 bg-cobalt/[0.06] px-2.5 py-2 flex items-center gap-2">
+                      <span class="material-icons-round text-[15px] text-cobalt shrink-0" aria-hidden="true">info_outline</span>
+                      <span id="pdf-summary-line" class="text-[9.5px] font-bold text-obsidian/75 leading-tight">
+                        Relatório Mensal: Novembro de 2026
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      id="btn-generate-pdf"
+                      class="mt-3 w-full bg-cobalt hover:bg-cobalt-deep text-white text-xs font-extrabold py-3 rounded-xl shadow-md transition cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
+                    >
+                      <span class="material-icons-round text-[16px] shrink-0" aria-hidden="true">picture_as_pdf</span>
+                      <span>Gerar Relatório em PDF</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 8: SCREEN 9 (ROYAL BLUE)
+         "Organize suas faturas"
+         ============================================ -->
+    <section id="sec-faturas" class="relative bg-cobalt cobalt-subtle-grid text-cream py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Phone Mockup Left -->
+        <div class="lg:col-span-6 order-2 lg:order-1 flex justify-center">
+          <div class="reveal-phone-left w-full max-w-[292px] sm:max-w-[306px]">
+            <div class="parallax-el w-full" data-speed="-0.05">
+              <div class="phone-frame -rotate-[1deg] hover:rotate-0 transition-transform duration-500">
+                <div class="phone-screen bg-[#26262C] text-cream p-0 flex flex-col justify-end relative">
+                  <!-- Top background preview (status bar only) -->
+                  <div class="absolute inset-x-0 top-0 p-4 pt-3">
+                    <div class="flex items-center justify-between text-[11px] font-bold px-2 text-white/80">
+                      <span class="w-9">15:44</span>
+                      <div class="dynamic-island !w-[76px] !h-[20px]"></div>
+                      <span class="w-9" aria-hidden="true"></span>
+                    </div>
+                  </div>
+
+                  <!-- Card Bill Registration Sheet -->
+                  <div class="reveal-sheet relative z-10 bg-cream rounded-t-3xl text-obsidian p-4 pt-3.5 shadow-2xl mt-28">
+                    <div class="w-10 h-1 bg-obsidian/15 rounded-full mx-auto mb-3"></div>
+                    <h3 class="text-sm font-extrabold">Faturas de Cartão</h3>
+                    <p class="text-[10px] text-obsidian/55">Cadastre o dia de fechamento e a cor dos seus cartões</p>
+
+                    <div class="mt-3 rounded-2xl bg-white border border-obsidian/8 p-3 space-y-2.5">
+                      <p class="text-[10.5px] font-extrabold text-obsidian/80">Cadastrar Fatura de Cartão</p>
+
+                      <!-- Card Name Input with Color Preview -->
+                      <div class="flex items-center gap-2 rounded-xl border border-obsidian/15 bg-cream-soft px-2.5 py-2">
+                        <span id="card-color-preview" class="w-6 h-4 rounded bg-[#7C3AED] shrink-0 transition-colors"></span>
+                        <input
+                          type="text"
+                          id="input-card-name"
+                          placeholder="Nome da fatura / cartão"
+                          value="Cartão Principal"
+                          class="w-full bg-transparent text-[11px] font-bold focus:outline-none"
+                        />
+                      </div>
+
+                      <!-- 12 Color Icon Picker Chips -->
+                      <div>
+                        <span class="text-[9px] font-bold text-obsidian/55 block mb-1.5">Cor do ícone do cartão</span>
+                        <div class="grid grid-cols-6 gap-1.5" id="card-colors-grid">
+                          <button type="button" data-color="#7C3AED" class="card-color-chip h-5 rounded-md bg-[#7C3AED] ring-2 ring-obsidian ring-offset-1 cursor-pointer"></button>
+                          <button type="button" data-color="#1D3DA8" class="card-color-chip h-5 rounded-md bg-[#1D3DA8] cursor-pointer"></button>
+                          <button type="button" data-color="#0284C7" class="card-color-chip h-5 rounded-md bg-[#0284C7] cursor-pointer"></button>
+                          <button type="button" data-color="#2E7D52" class="card-color-chip h-5 rounded-md bg-[#2E7D52] cursor-pointer"></button>
+                          <button type="button" data-color="#16A34A" class="card-color-chip h-5 rounded-md bg-[#16A34A] cursor-pointer"></button>
+                          <button type="button" data-color="#CA8A04" class="card-color-chip h-5 rounded-md bg-[#CA8A04] cursor-pointer"></button>
+                          <button type="button" data-color="#EA580C" class="card-color-chip h-5 rounded-md bg-[#EA580C] cursor-pointer"></button>
+                          <button type="button" data-color="#A42B1B" class="card-color-chip h-5 rounded-md bg-[#A42B1B] cursor-pointer"></button>
+                          <button type="button" data-color="#DB2777" class="card-color-chip h-5 rounded-md bg-[#DB2777] cursor-pointer"></button>
+                          <button type="button" data-color="#4F46E5" class="card-color-chip h-5 rounded-md bg-[#4F46E5] cursor-pointer"></button>
+                          <button type="button" data-color="#475569" class="card-color-chip h-5 rounded-md bg-[#475569] cursor-pointer"></button>
+                          <button type="button" data-color="#111113" class="card-color-chip h-5 rounded-md bg-[#111113] cursor-pointer"></button>
+                        </div>
+                      </div>
+
+                      <!-- Closing & Due Day Selects -->
+                      <div class="grid grid-cols-2 gap-2">
+                        <div>
+                          <label class="text-[9px] font-bold text-obsidian/60 block mb-1" for="select-close-day">Dia de fechamento</label>
+                          <select id="select-close-day" class="w-full bg-white border border-obsidian/15 rounded-xl px-2.5 py-2 text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-cobalt">
+                            <option value="5">Dia 5</option>
+                            <option value="10" selected>Dia 10</option>
+                            <option value="15">Dia 15</option>
+                            <option value="20">Dia 20</option>
+                            <option value="25">Dia 25</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="text-[9px] font-bold text-obsidian/60 block mb-1" for="select-due-day">Dia de vencimento</label>
+                          <select id="select-due-day" class="w-full bg-white border border-obsidian/15 rounded-xl px-2.5 py-2 text-[11px] font-bold focus:outline-none focus:ring-2 focus:ring-cobalt">
+                            <option value="12">Dia 12</option>
+                            <option value="17" selected>Dia 17</option>
+                            <option value="22">Dia 22</option>
+                            <option value="27">Dia 27</option>
+                            <option value="2">Dia 2</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        id="btn-save-card"
+                        class="w-full bg-cobalt hover:bg-cobalt-deep text-white text-xs font-extrabold py-2.5 rounded-xl transition cursor-pointer active:scale-[0.98]"
+                      >
+                        Salvar Cartão
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Right -->
+        <div class="lg:col-span-6 order-1 lg:order-2 reveal-up">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold">
+            08 • Cartões &amp; Faturas
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+            Organize suas faturas
+          </h2>
+          <p class="mt-4 text-xl font-semibold text-blue-100">
+            Tenha uma visão geral de todos os seus cartões de crédito.
+          </p>
+          <p class="mt-4 text-base text-white/80 leading-relaxed max-w-lg">
+            Personalize cada cartão com sua cor favorita, registre o <strong>dia de fechamento</strong> e o <strong>dia de vencimento</strong>, e ainda ative a <strong>vibração tátil</strong> nas interações.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 9: COMPLETE FEATURES BENTO + 9-SCREEN STRIP
+         ============================================ -->
+    <section id="sec-resumo-funcoes" class="bg-cream text-obsidian py-20 sm:py-28 px-4 sm:px-6 border-t border-obsidian/8">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal-up text-center max-w-2xl mx-auto">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-terracotta/10 border border-terracotta/20 px-3 py-1 text-[11px] font-bold text-terracotta mb-3">
+            Resumo Completo do App
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+            Todas as funções em um só lugar
+          </h2>
+          <p class="mt-3 text-base text-obsidian/65">
+            Cada módulo foi desenhado para substituir planilhas complexas por controle rápido, visual e totalmente privado.
+          </p>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bento-reveal rounded-3xl bg-white border border-obsidian/8 p-5 shadow-sm" style="--i: 0">
+            <div class="w-10 h-10 rounded-2xl bg-sage-light text-sage flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">payments</span>
+            </div>
+            <h3 class="font-extrabold text-base">Dashboard Mensal</h3>
+            <p class="text-xs text-obsidian/65 mt-1.5 leading-relaxed">Total do mês, Ganhos e Gastos totais, indicador de Saldo Positivo e próximas contas pendentes.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-cobalt text-cream p-5 shadow-sm" style="--i: 1">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">notifications_active</span>
+            </div>
+            <h3 class="font-extrabold text-base">Lembretes de Vencimento</h3>
+            <p class="text-xs text-white/75 mt-1.5 leading-relaxed">Avisos de 1 até 30 dias antes do vencimento com horário personalizado.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-terracotta text-cream p-5 shadow-sm" style="--i: 2">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">lock</span>
+            </div>
+            <h3 class="font-extrabold text-base">Biometria &amp; Backups</h3>
+            <p class="text-xs text-white/80 mt-1.5 leading-relaxed">Bloqueio via Face ID ou senha do aparelho criptografando o app e seus backups.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-white border border-obsidian/8 p-5 shadow-sm" style="--i: 3">
+            <div class="w-10 h-10 rounded-2xl bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">contrast</span>
+            </div>
+            <h3 class="font-extrabold text-base">Tema Claro &amp; Escuro</h3>
+            <p class="text-xs text-obsidian/65 mt-1.5 leading-relaxed">Visual minimalista adaptável e botão de olho para ocultar valores em público.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-white border border-obsidian/8 p-5 shadow-sm" style="--i: 4">
+            <div class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">speed</span>
+            </div>
+            <h3 class="font-extrabold text-base">Limites por Categoria</h3>
+            <p class="text-xs text-obsidian/65 mt-1.5 leading-relaxed">Metas de gastos (ex.: Alimentação e Moradia) com barras de uso e gráfico de rosca.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-obsidian text-cream p-5 shadow-sm" style="--i: 5">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">bolt</span>
+            </div>
+            <h3 class="font-extrabold text-base">Widgets Rápidos</h3>
+            <p class="text-xs text-white/75 mt-1.5 leading-relaxed">Atalhos Gasto/Ganho e valores +R$10, +R$20, +R$50, +R$100 direto na tela inicial.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-white border border-obsidian/8 p-5 shadow-sm" style="--i: 6">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-sage flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">auto_graph</span>
+            </div>
+            <h3 class="font-extrabold text-base">Evolução &amp; Histórico</h3>
+            <p class="text-xs text-obsidian/65 mt-1.5 leading-relaxed">Gráfico de Economia Acumulada, comparativo mensal de despesas e abas dedicadas.</p>
+          </div>
+          <div class="bento-reveal rounded-3xl bg-white border border-obsidian/8 p-5 shadow-sm" style="--i: 7">
+            <div class="w-10 h-10 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <span class="material-icons-round text-[20px]" aria-hidden="true">picture_as_pdf</span>
+            </div>
+            <h3 class="font-extrabold text-base">Relatórios &amp; Faturas</h3>
+            <p class="text-xs text-obsidian/65 mt-1.5 leading-relaxed">Exportação Mensal/Trimestral/Anual em PDF, gestão de cartões por cor e vibração tátil.</p>
+          </div>
+        </div>
+
+        <!-- Final Download CTA Banner -->
+        <div class="reveal-up mt-14 rounded-[2rem] bg-cobalt text-cream px-6 py-10 sm:px-12 sm:py-14 text-center relative overflow-hidden shadow-2xl border border-white/15">
+          <!-- Smooth Blue-to-Red Gradient + Subtle Grid -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1D3DA8] via-[#4A2E6F] to-[#A42B1B]" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 cobalt-subtle-grid" aria-hidden="true"></div>
+
+          <div class="relative z-10 max-w-xl mx-auto flex flex-col items-center">
+            <div class="w-14 h-14 rounded-2xl bg-cream p-2 shadow-lg mb-4">
+              <img
+                src="assets/images/app_icon_dark.png"
+                alt="Logo Resumo Financeiro"
+                class="w-full h-full object-contain"
+              />
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 px-3 py-1 text-[11px] font-bold text-white mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Disponível para iPhone
+            </span>
+
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Baixe agora mesmo
+            </h3>
+
+            <p class="mt-2.5 text-sm sm:text-base text-white/85 leading-relaxed">
+              Transforme sua planilha em um controle financeiro simples, rápido e privado no seu bolso <strong class="text-white font-extrabold">e tenha um mês mais calmo</strong>.
+            </p>
+
+            <a
+              href="#app-store"
+              class="app-store-btn mt-6 w-full max-w-[270px] sm:max-w-[290px] inline-flex items-center justify-center gap-3 rounded-xl bg-black hover:bg-[#1A1A1E] text-white border border-white/30 hover:border-white/55 px-6 py-3.5 shadow-xl hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+              aria-label="Baixar na App Store"
+            >
+              <svg class="w-6 h-6 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.53 2.72-1.3z" />
+              </svg>
+              <span class="flex flex-col text-left leading-none">
+                <span class="text-[10.5px] font-medium text-white/75 tracking-tight">Baixar na</span>
+                <span class="text-[17px] font-extrabold tracking-tight mt-0.5">App Store</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-cream/80 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cream p-1 shadow-sm shrink-0">
+          <img
+            src="assets/images/app_icon_dark.png"
+            alt="Logo Resumo Financeiro"
+            class="w-full h-full object-contain"
+          />
+        </span>
+        <span class="text-sm font-extrabold text-cream">Resumo Financeiro</span>
+      </div>
+      <nav aria-label="Documentos legais" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-cream/70">
+        <a href="privacy.html" class="hover:text-cream transition">Política de Privacidade</a>
+        <a href="terms.html" class="hover:text-cream transition">Termos de Uso</a>
+      </nav>
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-xs">
+        <p class="text-cream/55 text-center">Feito Por <a href="https://github.com/Andre-pm" target="_blank" rel="noopener noreferrer" class="font-bold text-cream hover:text-emerald-300 underline underline-offset-2 transition">André Pereira Martins</a></p>
+        <a href="#hero-scroll-stage" class="font-bold text-cream hover:text-emerald-300 transition whitespace-nowrap">Voltar ao topo &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Toast Notification (replaces alert()) -->
+  <div
+    id="app-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[90vw]"
+  >
+    <div class="flex items-center gap-2.5 rounded-2xl bg-obsidian text-cream border border-white/15 px-4 py-3 shadow-2xl text-xs font-bold">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="app-toast-msg">Ação concluída</span>
+    </div>
+  </div>
+
+  <!-- ============================================
+       INTERACTIVE LOGIC & SCROLL ANIMATION ENGINE
+       ============================================ -->
+  <script src="js/core.js?v=2" defer></script>
+  <script src="js/hero-logo.js?v=2" defer></script>
+  <script src="js/scroll-engine.js?v=2" defer></script>
+  <script src="js/dashboard.js?v=3" defer></script>
+  <script src="js/reminders.js?v=5" defer></script>
+  <script src="js/faceid.js?v=3" defer></script>
+  <script src="js/categories.js?v=4" defer></script>
+  <script src="js/widgets.js?v=5" defer></script>
+  <script src="js/pdf-export.js?v=5" defer></script>
+  <script src="js/cards.js?v=3" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+</body>
+</html>

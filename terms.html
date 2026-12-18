@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Uso — Resumo Financeiro / Terms of Use</title>
+  <link rel="icon" type="image/png" href="assets/images/app_icon_dark.png" />
+
+  <!-- Apply theme before first paint (WebView compatible) -->
+  <script src="js/legal.js?v=1"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js?v=2"></script>
+
+  <link rel="stylesheet" href="css/base.css?v=5" />
+  <link rel="stylesheet" href="css/legal.css?v=1" />
+</head>
+<body id="top" class="legal-body page-terms selection:bg-cobalt selection:text-cream min-h-screen flex flex-col">
+
+  <!-- Global Top Scroll Progress Bar -->
+  <div id="global-scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================
+       GLOBAL STICKY HEADER
+       ============================================ -->
+  <header class="legal-header fixed top-0 inset-x-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="legal-brand-icon-wrap">
+          <img
+            src="assets/images/app_icon_dark.png"
+            alt="Logo Resumo Financeiro"
+            class="w-7 h-7 object-contain shrink-0"
+          />
+        </span>
+        <span class="legal-brand-text text-sm font-extrabold tracking-tight">Resumo Financeiro</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Navegação legal" class="flex items-center gap-1 sm:gap-1.5 text-xs font-bold">
+          <a href="index.html" class="legal-nav-link px-2.5 py-1.5 rounded-full hidden sm:inline-flex items-center gap-1">
+            Início
+          </a>
+          <a href="privacy.html" class="legal-nav-link px-2.5 py-1.5 rounded-full inline-flex items-center gap-1">
+            Privacidade
+          </a>
+          <a href="terms.html" aria-current="page" class="legal-nav-link is-active px-2.5 py-1.5 rounded-full inline-flex items-center gap-1 whitespace-nowrap">
+            Termos<span class="hidden sm:inline"> de Uso</span>
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Mudar para tema escuro"
+          class="legal-theme-btn inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-bold cursor-pointer shrink-0"
+        >
+          <span class="material-icons-round text-[16px]" aria-hidden="true">dark_mode</span>
+          <span class="hidden sm:inline">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-14">
+    <!-- ============================================
+         HERO EDITORIAL (TERRACOTTA)
+         ============================================ -->
+    <section class="relative bg-terracotta terracotta-subtle-dots text-cream py-12 sm:py-16 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[11px] font-bold text-white">
+            <span class="material-icons-round text-[15px]" aria-hidden="true">description</span>
+            Documento Legal • Termos
+          </span>
+
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-3 py-1 text-[11px] font-semibold text-white/90">
+            <span class="material-icons-round text-[14px]" aria-hidden="true">calendar_today</span>
+            <span>Última atualização: 22 de novembro de 2026</span>
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Termos de Uso
+        </h1>
+        <p class="mt-1.5 text-base sm:text-lg font-semibold text-red-100/90">
+          Terms of Use
+        </p>
+        <p class="mt-4 max-w-2xl text-sm sm:text-base text-white/85 leading-relaxed">
+          Regras claras de utilização do <strong class="text-white">Resumo Financeiro</strong>, detalhes dos planos Gratuito e PRO, responsabilidade sobre backups e legislação aplicável.
+        </p>
+
+        <!-- Language Switcher -->
+        <div class="mt-6 flex flex-wrap items-center gap-2.5" role="navigation" aria-label="Selecionar idioma">
+          <a href="#pt-br" data-lang-link="pt-br" class="legal-hero-lang is-active inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold">
+            <span class="font-mono text-[10px] opacity-80">PT-BR</span>
+            <span>Português</span>
+          </a>
+          <a href="#en" data-lang-link="en" class="legal-hero-lang inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold">
+            <span class="font-mono text-[10px] opacity-80">EN</span>
+            <span>English</span>
+          </a>
+        </div>
+
+        <!-- 3 Highlight Cards -->
+        <div class="mt-8 grid sm:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-4 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <span class="material-icons-round text-[19px]" aria-hidden="true">offline_bolt</span>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold text-white">Uso Offline-First</p>
+              <p class="text-xs text-white/80 mt-0.5 leading-snug">Controle financeiro pessoal direto no dispositivo.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-4 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <span class="material-icons-round text-[19px]" aria-hidden="true">workspace_premium</span>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold text-white">Plano Gratuito &amp; PRO</p>
+              <p class="text-xs text-white/80 mt-0.5 leading-snug">Mensal (3d trial), Anual (7d trial) ou Vitalício.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-4 flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <span class="material-icons-round text-[19px]" aria-hidden="true">key</span>
+            </span>
+            <div>
+              <p class="text-sm font-extrabold text-white">Backups Sob Seu Controle</p>
+              <p class="text-xs text-white/80 mt-0.5 leading-snug">Senha de backup criptografado exclusiva do usuário.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         DOCUMENT BODY + STICKY SIDEBAR
+         ============================================ -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Sticky Sidebar -->
+      <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
+        <div class="legal-side-card rounded-3xl p-4 sm:p-5">
+          <p class="legal-muted text-[11px] font-bold uppercase tracking-wider mb-3">Neste documento</p>
+
+          <div class="grid grid-cols-2 gap-1.5 mb-3 p-1 rounded-xl legal-mobile-jump">
+            <a href="#pt-br" data-lang-link="pt-br" class="legal-lang-tab is-active text-center rounded-lg py-1.5 text-[11px] font-extrabold">PT-BR</a>
+            <a href="#en" data-lang-link="en" class="legal-lang-tab text-center rounded-lg py-1.5 text-[11px] font-extrabold">English</a>
+          </div>
+
+          <!-- TOC: PT-BR -->
+          <nav data-toc-panel="pt-br" aria-label="Sumário em Português" class="space-y-0.5">
+            <a href="#pt-1" class="legal-toc-link"><span class="legal-toc-num">01</span><span>Descrição do Serviço</span></a>
+            <a href="#pt-2" class="legal-toc-link"><span class="legal-toc-num">02</span><span>Isenção de Consultoria</span></a>
+            <a href="#pt-3" class="legal-toc-link"><span class="legal-toc-num">03</span><span>Armazenamento e Backups</span></a>
+            <a href="#pt-4" class="legal-toc-link"><span class="legal-toc-num">04</span><span>Notificações e Lembretes</span></a>
+            <a href="#pt-5" class="legal-toc-link"><span class="legal-toc-num">05</span><span>Plano Gratuito e PRO</span></a>
+            <a href="#pt-6" class="legal-toc-link"><span class="legal-toc-num">06</span><span>Propriedade Intelectual</span></a>
+            <a href="#pt-7" class="legal-toc-link"><span class="legal-toc-num">07</span><span>Limitação de Responsabilidade</span></a>
+            <a href="#pt-8" class="legal-toc-link"><span class="legal-toc-num">08</span><span>Alterações nos Termos</span></a>
+            <a href="#pt-9" class="legal-toc-link"><span class="legal-toc-num">09</span><span>Legislação Aplicável e Foro</span></a>
+            <a href="#pt-10" class="legal-toc-link"><span class="legal-toc-num">10</span><span>Contato</span></a>
+          </nav>
+
+          <!-- TOC: EN -->
+          <nav data-toc-panel="en" aria-label="Table of Contents in English" class="hidden space-y-0.5">
+            <a href="#en-1" class="legal-toc-link"><span class="legal-toc-num">01</span><span>Description of Service</span></a>
+            <a href="#en-2" class="legal-toc-link"><span class="legal-toc-num">02</span><span>No Advice Disclaimer</span></a>
+            <a href="#en-3" class="legal-toc-link"><span class="legal-toc-num">03</span><span>Local Storage &amp; Backups</span></a>
+            <a href="#en-4" class="legal-toc-link"><span class="legal-toc-num">04</span><span>Local Notifications</span></a>
+            <a href="#en-5" class="legal-toc-link"><span class="legal-toc-num">05</span><span>Free and PRO Plans</span></a>
+            <a href="#en-6" class="legal-toc-link"><span class="legal-toc-num">06</span><span>Intellectual Property</span></a>
+            <a href="#en-7" class="legal-toc-link"><span class="legal-toc-num">07</span><span>Limitation of Liability</span></a>
+            <a href="#en-8" class="legal-toc-link"><span class="legal-toc-num">08</span><span>Updates to These Terms</span></a>
+            <a href="#en-9" class="legal-toc-link"><span class="legal-toc-num">09</span><span>Governing Law</span></a>
+            <a href="#en-10" class="legal-toc-link"><span class="legal-toc-num">10</span><span>Contact Information</span></a>
+          </nav>
+        </div>
+
+        <a href="privacy.html" class="legal-cross-link rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="legal-muted text-[10px] font-bold uppercase tracking-wider">Outro documento</p>
+            <p class="text-sm font-extrabold mt-0.5">Ler Política de Privacidade</p>
+          </div>
+          <span class="w-9 h-9 rounded-xl legal-accent-badge flex items-center justify-center shrink-0">
+            <span class="material-icons-round text-[18px]" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+
+        <div class="legal-side-card rounded-3xl p-4">
+          <p class="legal-muted text-[10px] font-bold uppercase tracking-wider mb-1.5">Desenvolvedor / Contato</p>
+          <p class="text-sm font-extrabold legal-heading">André Pereira Martins</p>
+          <a href="mailto:andre.pereira.martins100@gmail.com" class="legal-contact-link text-xs font-semibold inline-flex items-center gap-1.5 mt-1.5">
+            <span class="material-icons-round text-[15px] shrink-0" aria-hidden="true">mail</span>
+            <span>andre.pereira.martins100@gmail.com</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Legal Content -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-8 min-w-0">
+        <!-- ============================================
+             PORTUGUÊS (PT-BR)
+             ============================================ -->
+        <section id="pt-br" class="legal-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b legal-divider">
+            <div>
+              <span class="legal-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-bold mb-2.5">
+                PT-BR
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight legal-heading">
+                Português (PT-BR)
+              </h2>
+            </div>
+            <p class="legal-muted text-xs font-semibold">
+              <strong>Última atualização:</strong> 22 de novembro de 2026
+            </p>
+          </div>
+
+          <div class="legal-prose space-y-4 mb-8">
+            <p>Bem-vindo ao <strong>Resumo Financeiro</strong> ("Aplicativo"). Estes Termos de Uso ("Termos") regem o acesso e a utilização do aplicativo móvel <strong>Resumo Financeiro</strong>, desenvolvido e disponibilizado por <strong>André Pereira Martins</strong> ("Desenvolvedor", "nós" ou "nosso").</p>
+            <div class="legal-callout">
+              <p>Ao baixar, instalar ou utilizar o Aplicativo, você concorda integralmente com estes Termos e com a nossa <a href="privacy.html">Política de Privacidade</a>.</p>
+            </div>
+          </div>
+
+          <div class="space-y-7">
+            <article id="pt-1" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">01</span>
+                <span>1. Descrição do Serviço</span>
+              </h3>
+              <div class="legal-prose">
+                <p>O <strong>Resumo Financeiro</strong> é uma ferramenta de organização e controle financeiro pessoal com funcionamento prioritariamente <strong>offline</strong>, permitindo registrar ganhos e despesas (incluindo lançamento rápido com rascunhos pendentes para revisão), organizar faturas de cartão de crédito, configurar tetos de orçamento, receber lembretes locais de vencimento, visualizar gráficos, utilizar widgets interativos na tela inicial, proteger o acesso ao aplicativo com biometria/senha do dispositivo, exportar relatórios em PDF e gerar/restaurar backups (<code>.bkp</code>) com opção de criptografia AES-256-GCM e desbloqueio biométrico.</p>
+              </div>
+            </article>
+
+            <article id="pt-2" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">02</span>
+                <span>2. Isenção de Consultoria Financeira, Contábil ou Jurídica</span>
+              </h3>
+              <div class="legal-prose">
+                <p>O Aplicativo possui caráter exclusivamente informativo e organizacional. Nenhuma projeção, cálculo, gráfico ou relatório constitui aconselhamento financeiro, contábil, fiscal ou jurídico. A exatidão dos dados depende exclusivamente dos lançamentos feitos pelo Usuário.</p>
+              </div>
+            </article>
+
+            <article id="pt-3" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">03</span>
+                <span>3. Armazenamento Local, Backups Criptografados e Exclusão de Dados</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Todos os registros são salvos localmente no dispositivo (<code>financeiro.db</code>). É de inteira responsabilidade do Usuário realizar backups periódicos (<code>.bkp</code>) e guardar com segurança a <strong>Senha de Backup</strong> escolhida quando optar pela exportação criptografada — o Desenvolvedor não possui acesso à sua senha nem pode descriptografar arquivos caso a senha seja perdida. O Desenvolvedor não se responsabiliza por perda de dados decorrente de desinstalação, uso de <strong>"Sair e Excluir"</strong> (incluindo quando marcada a opção de excluir arquivos de backup locais), sobrescrita por backup anterior, esquecimento da Senha de Backup ou defeito/perda do aparelho.</p>
+              </div>
+            </article>
+
+            <article id="pt-4" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">04</span>
+                <span>4. Notificações e Lembretes de Vencimento</span>
+              </h3>
+              <div class="legal-prose">
+                <p>As notificações locais dependem das permissões concedidas e das configurações de economia de bateria do sistema operacional (Android/iOS).</p>
+              </div>
+            </article>
+
+            <article id="pt-5" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">05</span>
+                <span>5. Plano Gratuito e Plano PRO (Compras, Assinaturas e Teste Gratuito)</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Plano Gratuito:</strong> Cadastro de ganhos e despesas (únicas e mensais, além de registro rápido), parcelamentos de até 10x, teto geral de orçamento mensal + 1 orçamento por categoria, 1 fatura de cartão de crédito, relatório PDF mensal do mês atual, notificações de vencimento, bloqueio biométrico do app e backup manual (com ou sem criptografia).</li>
+                  <li><strong>Plano PRO (<code>resumo_financeiro_pro</code>):</strong> Orçamentos ilimitados por categoria, faturas de cartão de crédito ilimitadas, parcelamentos acima de 10x, recorrência anual, relatórios PDF de meses anteriores, trimestrais e anuais, evolução completa da economia acumulada no histórico e widgets interativos personalizáveis na tela inicial (resumo mensal, valores rápidos e atalhos por categoria).</li>
+                  <li><strong>Planos e Teste Gratuito (Trial):</strong>
+                    <ul>
+                      <li><strong>Mensal (<code>monthly</code>):</strong> renovação automática mensal, com <strong>3 dias gratuitos</strong> para usuários elegíveis na loja.</li>
+                      <li><strong>Anual (<code>yearly</code>):</strong> renovação automática anual, com <strong>7 dias gratuitos</strong> para usuários elegíveis na loja.</li>
+                      <li><strong>Vitalício (<code>lifetime</code>):</strong> compra única sem renovação e sem período de teste gratuito.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Cobrança e Cancelamento:</strong> Processados pela Apple App Store ou Google Play Store via RevenueCat. Assinaturas renovam automaticamente ao fim do ciclo (ou do trial), salvo cancelamento com pelo menos 24h de antecedência nas configurações da loja.</li>
+                  <li><strong>Restauração e Reembolsos:</strong> Compras podem ser restauradas na mesma conta da loja. Reembolsos seguem as regras da Apple/Google e a legislação aplicável (incluindo o Art. 49 do CDC).</li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="pt-6" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">06</span>
+                <span>6. Propriedade Intelectual e Licença de Uso</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Todo o código-fonte, layout, ícones, animações e textos pertencem ao Desenvolvedor. É concedida licença pessoal, não exclusiva e intransferível para uso pessoal e não comercial.</p>
+              </div>
+            </article>
+
+            <article id="pt-7" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">07</span>
+                <span>7. Limitação de Responsabilidade e Garantias</span>
+              </h3>
+              <div class="legal-prose">
+                <p>O Aplicativo é fornecido "no estado em que se encontra" (<em>as is</em>), na extensão máxima permitida pela lei aplicável.</p>
+              </div>
+            </article>
+
+            <article id="pt-8" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">08</span>
+                <span>8. Atualizações e Alterações nos Termos</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Estes Termos podem ser atualizados a qualquer momento, com revisão da data de "Última atualização" no topo do documento.</p>
+              </div>
+            </article>
+
+            <article id="pt-9" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">09</span>
+                <span>9. Legislação Aplicável e Foro</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Regidos pelas leis da <strong>República Federativa do Brasil</strong> (CDC, Marco Civil da Internet e LGPD), eleito o foro do domicílio do Usuário.</p>
+              </div>
+            </article>
+
+            <article id="pt-10" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">10</span>
+                <span>10. Contato</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Responsável:</strong> André Pereira Martins</li>
+                  <li><strong>E-mail:</strong> <a href="mailto:andre.pereira.martins100@gmail.com">andre.pereira.martins100@gmail.com</a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================================
+             ENGLISH (EN)
+             ============================================ -->
+        <section id="en" class="legal-card rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b legal-divider">
+            <div>
+              <span class="legal-accent-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-bold mb-2.5">
+                EN
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight legal-heading">
+                English (EN)
+              </h2>
+            </div>
+            <p class="legal-muted text-xs font-semibold">
+              <strong>Last updated:</strong> November 22, 2026
+            </p>
+          </div>
+
+          <div class="legal-prose space-y-4 mb-8">
+            <div class="legal-callout">
+              <p>Welcome to <strong>Financial Summary</strong> (<em>Resumo Financeiro</em>, the "App"), developed and provided by <strong>André Pereira Martins</strong> ("Developer", "we", "us", or "our"). By using the App, you agree to these Terms and our <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+          </div>
+
+          <div class="space-y-7">
+            <article id="en-1" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">01</span>
+                <span>1. Description of the Service</span>
+              </h3>
+              <div class="legal-prose">
+                <p><strong>Financial Summary</strong> is an <strong>offline-first</strong> personal finance tracking and budgeting app allowing you to track income and expenses (including quick capture with pending drafts for review), manage credit card bills, set budget caps, receive local due-date reminders, view charts, use interactive home screen widgets, protect app access with biometrics or device credentials, export PDF reports, and export/restore local <code>.bkp</code> backups with optional AES-256-GCM encryption and biometric unlock.</p>
+              </div>
+            </article>
+
+            <article id="en-2" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">02</span>
+                <span>2. No Financial, Accounting, or Legal Advice Disclaimer</span>
+              </h3>
+              <div class="legal-prose">
+                <p>The App operates strictly as an informational and organizational tool. Nothing in the App constitutes financial, investment, tax, accounting, or legal advice.</p>
+              </div>
+            </article>
+
+            <article id="en-3" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">03</span>
+                <span>3. Local Storage, Encrypted Backups, and Data Deletion</span>
+              </h3>
+              <div class="legal-prose">
+                <p>All records are stored locally on your device (<code>financeiro.db</code>). You are solely responsible for periodically exporting <code>.bkp</code> backups and safely storing your <strong>Backup Password</strong> when choosing encrypted export — the Developer has no access to your password and cannot decrypt files if the password is lost. The Developer is not liable for data loss from uninstalling, using <strong>Log Out and Delete</strong> (including when choosing to delete local backup files), overwriting on restore, forgetting your Backup Password, or device loss/damage.</p>
+              </div>
+            </article>
+
+            <article id="en-4" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">04</span>
+                <span>4. Local Notifications and Due-Date Reminders</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Timely delivery of local notifications depends on OS permissions and battery optimization settings.</p>
+              </div>
+            </article>
+
+            <article id="en-5" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">05</span>
+                <span>5. Free Plan and PRO Plan (Subscriptions, In-App Purchases, and Free Trials)</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Free Plan:</strong> Income/expense tracking (one-time, monthly, and quick capture), up to 10 installments (10x), overall monthly budget cap + 1 category budget, 1 credit card bill, current-month PDF report, due-date notifications, biometric app lock, and manual backup (encrypted or unencrypted).</li>
+                  <li><strong>PRO Plan (<code>resumo_financeiro_pro</code>):</strong> Unlimited category budgets, unlimited credit card bills, installments above 10x, annual recurrence, previous-month, quarterly, and annual PDF reports, full accumulated savings charts in History, and customizable interactive home screen widgets (monthly summary, quick amounts, and category shortcuts).</li>
+                  <li><strong>Plans &amp; Free Trials:</strong>
+                    <ul>
+                      <li><strong>Monthly (<code>monthly</code>):</strong> auto-renewing monthly subscription, with a <strong>3-day free trial</strong> for eligible store accounts.</li>
+                      <li><strong>Annual (<code>yearly</code>):</strong> auto-renewing annual subscription, with a <strong>7-day free trial</strong> for eligible store accounts.</li>
+                      <li><strong>Lifetime (<code>lifetime</code>):</strong> one-time purchase with no recurring charges and no free trial.</li>
+                    </ul>
+                  </li>
+                  <li><strong>Billing &amp; Cancellation:</strong> Processed via Apple App Store or Google Play Store using RevenueCat. Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period or trial in your store account settings.</li>
+                  <li><strong>Restoring &amp; Refunds:</strong> Purchases can be restored with the same store account. Refunds are subject to Apple/Google policies and applicable consumer protection law.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article id="en-6" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">06</span>
+                <span>6. Intellectual Property and License</span>
+              </h3>
+              <div class="legal-prose">
+                <p>All source code, UI, icons, and content belong to the Developer. You receive a limited, non-exclusive, non-transferable license for personal, non-commercial use.</p>
+              </div>
+            </article>
+
+            <article id="en-7" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">07</span>
+                <span>7. Disclaimer of Warranties and Limitation of Liability</span>
+              </h3>
+              <div class="legal-prose">
+                <p>The App is provided "AS IS" and "AS AVAILABLE" to the maximum extent permitted by applicable law.</p>
+              </div>
+            </article>
+
+            <article id="en-8" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">08</span>
+                <span>8. Updates and Changes to These Terms</span>
+              </h3>
+              <div class="legal-prose">
+                <p>We may update these Terms from time to time and revise the "Last updated" date at the top.</p>
+              </div>
+            </article>
+
+            <article id="en-9" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">09</span>
+                <span>9. Governing Law and Jurisdiction</span>
+              </h3>
+              <div class="legal-prose">
+                <p>Governed by the laws of the <strong>Federative Republic of Brazil</strong>, without prejudice to mandatory consumer protection rules in your jurisdiction.</p>
+              </div>
+            </article>
+
+            <article id="en-10" class="legal-section-block">
+              <h3 class="legal-section-title">
+                <span class="legal-num-badge">10</span>
+                <span>10. Contact Information</span>
+              </h3>
+              <div class="legal-prose">
+                <ul>
+                  <li><strong>Developer:</strong> André Pereira Martins</li>
+                  <li><strong>Email:</strong> <a href="mailto:andre.pereira.martins100@gmail.com">andre.pereira.martins100@gmail.com</a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-cream/80 py-10 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cream p-1 shadow-sm shrink-0">
+          <img
+            src="assets/images/app_icon_dark.png"
+            alt="Logo Resumo Financeiro"
+            class="w-full h-full object-contain"
+          />
+        </span>
+        <span class="text-sm font-extrabold text-cream">Resumo Financeiro</span>
+      </a>
+
+      <nav aria-label="Links legais no rodapé" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold text-cream/70">
+        <a href="index.html" class="hover:text-cream transition">Início</a>
+        <a href="privacy.html" class="hover:text-cream transition">Política de Privacidade</a>
+        <a href="terms.html" class="text-cream underline underline-offset-4">Termos de Uso</a>
+      </nav>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-xs">
+        <p class="text-cream/55 text-center">Feito Por <a href="https://github.com/Andre-pm" target="_blank" rel="noopener noreferrer" class="font-bold text-cream hover:text-emerald-300 underline underline-offset-2 transition">André Pereira Martins</a></p>
+        <a href="#top" class="font-bold text-cream hover:text-emerald-300 transition whitespace-nowrap">Voltar ao topo &uarr;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

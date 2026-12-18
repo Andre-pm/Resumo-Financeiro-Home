@@ -1,0 +1,116 @@
+/* ============================================
+   BASE LAYOUT & SAFARI STICKY COMPATIBILITY
+   (Using overflow-x: clip preserves position: sticky!)
+   ============================================ */
+html,
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #F2EFE9;
+  color: #111113;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.material-icons-round {
+  font-size: inherit;
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prevent iOS Safari double-tap zoom on interactive controls */
+button,
+a,
+input,
+select,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle architectural grids & textures matching the 9 app screenshots */
+.cobalt-subtle-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.terracotta-subtle-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.15px, transparent 1.15px);
+  background-size: 26px 26px;
+}
+
+.red-halftone {
+  background-image: radial-gradient(rgba(164, 43, 27, 0.24) 1.7px, transparent 1.7px);
+  background-size: 16px 16px;
+}
+
+/* Hide scrollbar cleanly for horizontal screen timeline */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Realistic iPhone Hardware Frame */
+.phone-frame {
+  position: relative;
+  border-radius: 2.85rem;
+  padding: 9px;
+  background: linear-gradient(155deg, #2d2d34 0%, #0e0e11 52%, #24242a 100%);
+  box-shadow:
+    0 32px 60px -18px rgba(17, 17, 19, 0.42),
+    0 10px 24px -10px rgba(17, 17, 19, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  will-change: transform;
+}
+
+.phone-screen {
+  position: relative;
+  border-radius: 2.3rem;
+  overflow: hidden;
+  min-height: 590px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dynamic-island {
+  width: 82px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #09090b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   GLOBAL SCROLL PROGRESS & SIDE INDICATOR
+   ============================================ */
+#global-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #1D3DA8 0%, #A42B1B 50%, #2E7D52 100%);
+  transition: width 0.08s linear;
+}
+
+.side-dot.is-active {
+  background-color: #A42B1B;
+  transform: scale(1.45);
+  box-shadow: 0 0 0 4px rgba(164, 43, 27, 0.2);
+}
