@@ -93,6 +93,15 @@ body.legal-body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Hide inactive language section immediately before first paint */
+:root[data-lang="en"] #pt-br {
+  display: none;
+}
+
+:root[data-lang="pt-br"] #en {
+  display: none;
+}
+
 /* WebView contract: hide theme toggle when theme comes via query param */
 :root[data-hide-theme-toggle="true"] #theme-toggle {
   display: none !important;

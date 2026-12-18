@@ -46,11 +46,31 @@
     const thv = document.getElementById('text-home-val');
     const thp = document.getElementById('text-home-pct');
     const ttot = document.getElementById('text-cat-total');
-    if (tfv) tfv.textContent = `Gasto: ${fmtBRL(foodSpent)} / ${fmtBRL(foodLimit)}`;
-    if (tfp) tfp.textContent = `${foodPctBudget}% usado`;
-    if (thv) thv.textContent = `Gasto: ${fmtBRL(homeSpent)} / ${fmtBRL(homeLimit)}`;
-    if (thp) thp.textContent = `${homePctBudget}% usado`;
-    if (ttot) ttot.textContent = `Total: ${fmtBRL(total)}`;
+    if (tfv) {
+      tfv.textContent = App.i18n
+        ? App.i18n.t('cat.spentFmt', { spent: fmtBRL(foodSpent), limit: fmtBRL(foodLimit) })
+        : `Gasto: ${fmtBRL(foodSpent)} / ${fmtBRL(foodLimit)}`;
+    }
+    if (tfp) {
+      tfp.textContent = App.i18n
+        ? App.i18n.t('cat.usedPct', { pct: foodPctBudget })
+        : `${foodPctBudget}% usado`;
+    }
+    if (thv) {
+      thv.textContent = App.i18n
+        ? App.i18n.t('cat.spentFmt', { spent: fmtBRL(homeSpent), limit: fmtBRL(homeLimit) })
+        : `Gasto: ${fmtBRL(homeSpent)} / ${fmtBRL(homeLimit)}`;
+    }
+    if (thp) {
+      thp.textContent = App.i18n
+        ? App.i18n.t('cat.usedPct', { pct: homePctBudget })
+        : `${homePctBudget}% usado`;
+    }
+    if (ttot) {
+      ttot.textContent = App.i18n
+        ? App.i18n.t('cat.totalFmt', { total: fmtBRL(total) })
+        : `Total: ${fmtBRL(total)}`;
+    }
 
     const df = document.getElementById('donut-food');
     const dh = document.getElementById('donut-home');
@@ -151,6 +171,7 @@
       catObserver.observe(secCategorias);
     }
 
+    App.i18n?.onChange(() => renderCategoriesUI());
     renderCategoriesUI();
     if (!categoriesRevealed && !prefersReducedMotion) {
       resetCategoryVisuals();

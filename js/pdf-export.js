@@ -3,9 +3,8 @@
 
   let pdfPeriod = 'Mensal';
   let pdfYear = 2026;
-  let pdfMonth = 'Novembro';
-  let pdfQuarter = '4º Trimestre';
-  let pdfQuarterRange = 'Out - Dez';
+  let pdfMonthIdx = 10;
+  let pdfQuarterIdx = 3;
 
   let userInteracted = false;
   let demoAutoPlayed = false;
@@ -36,8 +35,29 @@
   }
 
   function renderPdfView() {
+    const i18n = App.i18n;
+    const isEn = i18n ? i18n.isEn() : false;
+    const quarterNames = isEn
+      ? ['1st Quarter', '2nd Quarter', '3rd Quarter', '4th Quarter']
+      : ['1º Trimestre', '2º Trimestre', '3º Trimestre', '4º Trimestre'];
+    const quarterRanges = isEn
+      ? ['Jan - Mar', 'Apr - Jun', 'Jul - Sep', 'Oct - Dec']
+      : ['Jan - Mar', 'Abr - Jun', 'Jul - Set', 'Out - Dez'];
+    const monthName = i18n ? i18n.getMonthName(pdfMonthIdx) : 'Novembro';
+
     if (pdfYearLabel) pdfYearLabel.textContent = String(pdfYear);
-    if (pdfAnnualTitle) pdfAnnualTitle.textContent = `Exercício Completo de ${pdfYear}`;
+    if (pdfAnnualTitle) {
+      pdfAnnualTitle.textContent = i18n
+        ? i18n.t('pdf.annualTitle', { year: pdfYear })
+        : `Exercício Completo de ${pdfYear}`;
+    }
+
+    document.querySelectorAll('.pdf-month-btn').forEach((b) => {
+      const idx = Number(b.dataset.mIdx);
+      if (!Number.isNaN(idx) && i18n) {
+        b.textContent = i18n.getMonthShort(idx);
+      }
+    });
 
     if (pdfMonthsGrid) pdfMonthsGrid.classList.toggle('hidden', pdfPeriod !== 'Mensal');
     if (pdfQuartersView) pdfQuartersView.classList.toggle('hidden', pdfPeriod !== 'Trimestral');
@@ -45,11 +65,21 @@
 
     if (pdfSummaryLine) {
       if (pdfPeriod === 'Anual') {
-        pdfSummaryLine.textContent = `Relatório Anual: Exercício Completo de ${pdfYear}`;
+        pdfSummaryLine.textContent = i18n
+          ? i18n.t('pdf.summaryAnnual', { year: pdfYear })
+          : `Relatório Anual: Exercício Completo de ${pdfYear}`;
       } else if (pdfPeriod === 'Trimestral') {
-        pdfSummaryLine.textContent = `Relatório Trimestral: ${pdfQuarter} de ${pdfYear} (${pdfQuarterRange})`;
+        pdfSummaryLine.textContent = i18n
+          ? i18n.t('pdf.summaryQuarterly', {
+              quarter: quarterNames[pdfQuarterIdx],
+              year: pdfYear,
+              range: quarterRanges[pdfQuarterIdx],
+            })
+          : `Relatório Trimestral: ${quarterNames[pdfQuarterIdx]} de ${pdfYear} (${quarterRanges[pdfQuarterIdx]})`;
       } else {
-        pdfSummaryLine.textContent = `Relatório Mensal: ${pdfMonth} de ${pdfYear}`;
+        pdfSummaryLine.textContent = i18n
+          ? i18n.t('pdf.summaryMonthly', { month: monthName, year: pdfYear })
+          : `Relatório Mensal: ${monthName} de ${pdfYear}`;
       }
     }
   }
@@ -99,9 +129,9 @@
     document.querySelectorAll('.pdf-month-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         cancelDemo();
-        pdfMonth = btn.dataset.month;
+        pdfMonthIdx = Number(btn.dataset.mIdx);
         document.querySelectorAll('.pdf-month-btn').forEach((b) => {
-          const active = b.dataset.month === pdfMonth;
+          const active = Number(b.dataset.mIdx) === pdfMonthIdx;
           b.className = active
             ? 'pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-cobalt text-white border border-cobalt cursor-pointer'
             : 'pdf-month-btn py-1.5 rounded-lg text-[10px] font-bold bg-white border border-obsidian/10 cursor-pointer';
@@ -113,10 +143,9 @@
     document.querySelectorAll('.pdf-quarter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         cancelDemo();
-        pdfQuarter = btn.dataset.quarter;
-        pdfQuarterRange = btn.dataset.range || '';
+        pdfQuarterIdx = Number(btn.dataset.qIdx);
         document.querySelectorAll('.pdf-quarter-btn').forEach((b) => {
-          const active = b.dataset.quarter === pdfQuarter;
+          const active = Number(b.dataset.qIdx) === pdfQuarterIdx;
           b.className = active
             ? 'pdf-quarter-btn text-left rounded-xl p-2.5 border transition cursor-pointer bg-cobalt text-white border-cobalt shadow-sm'
             : 'pdf-quarter-btn text-left rounded-xl p-2.5 border transition cursor-pointer bg-white text-obsidian border-obsidian/10';
@@ -169,6 +198,7 @@
       pdfObserver.observe(secExportar);
     }
 
+    App.i18n?.onChange(() => renderPdfView());
     renderPdfView();
   }
 

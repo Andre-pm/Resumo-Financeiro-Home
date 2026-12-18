@@ -41,6 +41,10 @@
     }
   }
 
+  function tr(key, fallback) {
+    return App.i18n ? App.i18n.t(key) : fallback;
+  }
+
   function resetFaceIdLock() {
     clearFaceIdTimers();
     isScanningFaceId = false;
@@ -48,12 +52,12 @@
     faceIdBox?.classList.remove('is-scanning', 'is-verified');
     padlockShackle?.classList.remove('is-open');
     lockLogo?.classList.remove('lock-logo-unlocked');
-    if (lockTitle) lockTitle.textContent = 'Resumo Financeiro bloqueado';
-    if (lockDesc) lockDesc.textContent = 'Use o Face ID ou a senha do dispositivo para desbloquear.';
-    if (unlockLabel) unlockLabel.textContent = 'Desbloquear';
+    if (lockTitle) lockTitle.textContent = tr('face.lockedTitle', 'Resumo Financeiro bloqueado');
+    if (lockDesc) lockDesc.textContent = tr('face.lockedDesc', 'Use o Face ID ou a senha do dispositivo para desbloquear.');
+    if (unlockLabel) unlockLabel.textContent = tr('face.btnUnlock', 'Desbloquear');
     btnUnlock?.classList.remove('bg-sage', 'hover:bg-emerald-700');
     btnUnlock?.classList.add('bg-terracotta', 'hover:bg-terracotta-deep');
-    setFaceIdBadge('Bloqueado', 'idle');
+    setFaceIdBadge(tr('face.lockedBadge', 'Bloqueado'), 'idle');
   }
 
   function runFaceIdAnimation(showSuccessToast = true) {
@@ -67,10 +71,10 @@
     void faceIdBox?.offsetWidth;
 
     faceIdBox?.classList.add('is-scanning');
-    setFaceIdBadge('Escaneando rosto...', 'scanning');
-    if (lockTitle) lockTitle.textContent = 'Verificando identidade...';
-    if (lockDesc) lockDesc.textContent = 'Mantenha o rosto centralizado na câmera.';
-    if (unlockLabel) unlockLabel.textContent = 'Escaneando Face ID...';
+    setFaceIdBadge(tr('face.scanningBadge', 'Escaneando rosto...'), 'scanning');
+    if (lockTitle) lockTitle.textContent = tr('face.scanningTitle', 'Verificando identidade...');
+    if (lockDesc) lockDesc.textContent = tr('face.scanningDesc', 'Mantenha o rosto centralizado na câmera.');
+    if (unlockLabel) unlockLabel.textContent = tr('face.btnScanning', 'Escaneando Face ID...');
     btnUnlock?.classList.remove('bg-sage', 'hover:bg-emerald-700');
     btnUnlock?.classList.add('bg-terracotta', 'hover:bg-terracotta-deep');
 
@@ -79,16 +83,16 @@
       faceIdBox?.classList.add('is-verified');
       padlockShackle?.classList.add('is-open');
       lockLogo?.classList.add('lock-logo-unlocked');
-      setFaceIdBadge('Face ID verificado ✓', 'verified');
+      setFaceIdBadge(tr('face.verifiedBadge', 'Face ID verificado ✓'), 'verified');
       isScanningFaceId = false;
       isUnlocked = true;
-      if (lockTitle) lockTitle.textContent = 'Acesso liberado ✓';
-      if (lockDesc) lockDesc.textContent = 'App e backups criptografados prontos para uso.';
-      if (unlockLabel) unlockLabel.textContent = 'Bloquear novamente';
+      if (lockTitle) lockTitle.textContent = tr('face.verifiedTitle', 'Acesso liberado ✓');
+      if (lockDesc) lockDesc.textContent = tr('face.verifiedDesc', 'App e backups criptografados prontos para uso.');
+      if (unlockLabel) unlockLabel.textContent = tr('face.btnLock', 'Bloquear novamente');
       btnUnlock?.classList.remove('bg-terracotta', 'hover:bg-terracotta-deep');
       btnUnlock?.classList.add('bg-sage', 'hover:bg-emerald-700');
       if (showSuccessToast) {
-        showToast('Face ID confirmado! App e backups desbloqueados.');
+        showToast(tr('toast.faceIdOk', 'Face ID confirmado! App e backups desbloqueados.'));
       }
     }, 1350);
 
@@ -136,6 +140,28 @@
       );
       bioObserver.observe(secBiometria);
     }
+
+    function syncFaceIdText() {
+      if (isScanningFaceId) {
+        setFaceIdBadge(tr('face.scanningBadge', 'Escaneando rosto...'), 'scanning');
+        if (lockTitle) lockTitle.textContent = tr('face.scanningTitle', 'Verificando identidade...');
+        if (lockDesc) lockDesc.textContent = tr('face.scanningDesc', 'Mantenha o rosto centralizado na câmera.');
+        if (unlockLabel) unlockLabel.textContent = tr('face.btnScanning', 'Escaneando Face ID...');
+      } else if (isUnlocked) {
+        setFaceIdBadge(tr('face.verifiedBadge', 'Face ID verificado ✓'), 'verified');
+        if (lockTitle) lockTitle.textContent = tr('face.verifiedTitle', 'Acesso liberado ✓');
+        if (lockDesc) lockDesc.textContent = tr('face.verifiedDesc', 'App e backups criptografados prontos para uso.');
+        if (unlockLabel) unlockLabel.textContent = tr('face.btnLock', 'Bloquear novamente');
+      } else {
+        setFaceIdBadge(tr('face.lockedBadge', 'Bloqueado'), 'idle');
+        if (lockTitle) lockTitle.textContent = tr('face.lockedTitle', 'Resumo Financeiro bloqueado');
+        if (lockDesc) lockDesc.textContent = tr('face.lockedDesc', 'Use o Face ID ou a senha do dispositivo para desbloquear.');
+        if (unlockLabel) unlockLabel.textContent = tr('face.btnUnlock', 'Desbloquear');
+      }
+    }
+
+    App.i18n?.onChange(syncFaceIdText);
+    syncFaceIdText();
   }
 
   App.faceId = {

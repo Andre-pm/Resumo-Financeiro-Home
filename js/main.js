@@ -1,5 +1,6 @@
 (function (App) {
   try {
+    App.i18n?.init();
     App.initAppStoreLinks?.();
     App.dashboard?.init();
     App.reminders?.init();

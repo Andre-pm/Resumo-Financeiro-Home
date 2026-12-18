@@ -29,10 +29,16 @@
   function renderReminderUI() {
     const daysLabel = document.getElementById('reminder-days-label');
     const previewText = document.getElementById('reminder-preview-text');
-    const unit = reminderDays === 1 ? 'dia antes' : 'dias antes';
+    const unit = App.i18n
+      ? App.i18n.t(reminderDays === 1 ? 'rem.unitSingular' : 'rem.unitPlural')
+      : reminderDays === 1
+        ? 'dia antes'
+        : 'dias antes';
     if (daysLabel) daysLabel.textContent = `${reminderDays} ${unit}`;
     if (previewText) {
-      previewText.innerHTML = `Você será lembrado <strong>${reminderDays} ${unit}</strong> do vencimento de qualquer gasto não pago, às <strong>${reminderTime}</strong>.`;
+      previewText.innerHTML = App.i18n
+        ? App.i18n.t('rem.previewHtml', { days: reminderDays, unit, time: reminderTime })
+        : `Você será lembrado <strong>${reminderDays} ${unit}</strong> do vencimento de qualquer gasto não pago, às <strong>${reminderTime}</strong>.`;
     }
     document.querySelectorAll('.day-chip').forEach((chip) => {
       const active = Number(chip.dataset.days) === reminderDays;
@@ -111,6 +117,7 @@
       remObserver.observe(secLembretes);
     }
 
+    App.i18n?.onChange(() => renderReminderUI());
     renderReminderUI();
   }
 

@@ -138,15 +138,45 @@
       chartObserver.observe(evoBarsContainer);
     }
 
-    // Interactive bar tooltips
+    // Interactive bar tooltips & localized KPIs
     const evoSelectedVal = document.getElementById('evo-selected-val');
-    document.querySelectorAll('.evo-bar-col').forEach((col) => {
+    const evoKpiSaved = document.getElementById('evo-kpi-saved');
+    const evoKpiSpent = document.getElementById('evo-kpi-spent');
+    const evoCols = Array.from(document.querySelectorAll('.evo-bar-col'));
+    const evoData = [
+      { mIdx: 10, val: 14200 },
+      { mIdx: 11, val: 17850 },
+      { mIdx: 0, val: 21100 },
+      { mIdx: 1, val: 24400 },
+      { mIdx: 2, val: 27900 },
+      { mIdx: 3, val: 31250 },
+    ];
+    let selectedEvoIdx = 5;
+
+    function renderEvoLocale() {
+      const i18n = App.i18n;
+      const fmtCompact = (v) =>
+        i18n && i18n.isEn()
+          ? `$${v.toLocaleString('en-US')}`
+          : `R$ ${v.toLocaleString('pt-BR')}`;
+      if (evoKpiSaved && i18n) evoKpiSaved.textContent = i18n.fmtMoney(31250);
+      if (evoKpiSpent && i18n) evoKpiSpent.textContent = i18n.fmtMoney(1500);
+      const item = evoData[selectedEvoIdx];
+      if (evoSelectedVal && item) {
+        const mLabel = i18n ? i18n.getMonthShort(item.mIdx) : evoCols[selectedEvoIdx]?.dataset.month;
+        evoSelectedVal.textContent = `${mLabel}: ${fmtCompact(item.val)}`;
+      }
+    }
+
+    evoCols.forEach((col, idx) => {
       col.addEventListener('click', () => {
-        if (evoSelectedVal) {
-          evoSelectedVal.textContent = `${col.dataset.month}: ${col.dataset.val}`;
-        }
+        selectedEvoIdx = idx;
+        renderEvoLocale();
       });
     });
+
+    App.i18n?.onChange(renderEvoLocale);
+    renderEvoLocale();
   }
 
   function start() {

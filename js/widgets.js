@@ -131,8 +131,39 @@
   let qcNameInput = null;
   let qcNextBar = null;
 
+  function tr(key, fallback, params) {
+    return App.i18n ? App.i18n.t(key, params) : fallback;
+  }
+
+  function typeLabel(type) {
+    return type === 'Ganho' ? tr('w.typeIncome', 'Ganho') : tr('w.typeExpense', 'Gasto');
+  }
+
+  function catLabel(name) {
+    const map = {
+      'Entradas Eventuais': 'wcat.occasional',
+      'Renda Extra/Variável': 'wcat.extra',
+      'Rendimentos/Investimentos': 'wcat.investments',
+      'Benefícios/Bônus': 'wcat.bonus',
+      'Renda Principal': 'wcat.primary',
+      'Moradia': 'wcat.housing',
+      'Alimentação': 'wcat.food',
+      'Transporte': 'wcat.transport',
+      'Lazer/Entretenimento': 'wcat.leisure',
+      'Impostos/Taxas': 'wcat.taxes',
+    };
+    const key = map[name];
+    return key ? tr(key, name) : name;
+  }
+
+  function fmtWholeAmount(val) {
+    if (App.i18n && App.i18n.isEn()) return `$${val}`;
+    return `R$ ${val},00`;
+  }
+
   function formatCentsPtBr(cents) {
-    return (cents / 100).toLocaleString('pt-BR', {
+    const locale = App.i18n && App.i18n.isEn() ? 'en-US' : 'pt-BR';
+    return (cents / 100).toLocaleString(locale, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -185,8 +216,8 @@
           <button
             type="button"
             data-wcat="${c.name}"
-            aria-label="${c.name}"
-            title="${c.name}"
+            aria-label="${catLabel(c.name)}"
+            title="${catLabel(c.name)}"
             style="background-color: ${c.bg};"
             class="w1-cat-btn rounded-[9px] border border-[#1B1A18]/75 py-1.5 flex items-center justify-center text-white transition cursor-pointer"
           ><span class="material-icons-round text-[18px]" aria-hidden="true">${c.icon}</span></button>`
@@ -199,9 +230,13 @@
         markUserInteracted();
         w1Cat = btn.dataset.wcat;
         renderWidget1();
-        const valPrefix = w1Value !== null ? `R$ ${w1Value},00` : 'selecione um valor';
+        const valPrefix = w1Value !== null ? fmtWholeAmount(w1Value) : tr('w.selectVal', 'selecione um valor');
         updateSummary(
-          `1º widget: ${w1Type} (${valPrefix}) em ${w1Cat}`,
+          tr('w.summaryCat', `1º widget: ${typeLabel(w1Type)} (${valPrefix}) em ${catLabel(w1Cat)}`, {
+            type: typeLabel(w1Type),
+            val: valPrefix,
+            cat: catLabel(w1Cat),
+          }),
           w1Type === 'Ganho' ? 'sage' : 'terracotta'
         );
       });
@@ -210,7 +245,7 @@
 
   function renderWidget1() {
     if (w1TypeBtn) {
-      w1TypeBtn.textContent = w1Type.toUpperCase();
+      w1TypeBtn.textContent = typeLabel(w1Type).toUpperCase();
       w1TypeBtn.className =
         w1Type === 'Ganho'
           ? 'shrink-0 rounded-[9px] bg-[#128554] border border-[#0B5435]/70 text-white text-[9.5px] font-extrabold tracking-wide px-2.5 py-2 transition cursor-pointer active:scale-95'
@@ -275,8 +310,8 @@
           <button
             type="button"
             data-w2cat="${c.name}"
-            aria-label="${c.name}"
-            title="${c.name}"
+            aria-label="${catLabel(c.name)}"
+            title="${catLabel(c.name)}"
             style="background-color: ${c.bg};"
             class="w2-cat-btn rounded-[10px] border border-[#1B1A18]/75 h-12 flex items-center justify-center text-white shadow-sm hover:scale-[1.04] active:scale-95 transition cursor-pointer"
           ><span class="material-icons-round text-[20px]" aria-hidden="true">${c.icon}</span></button>`
@@ -299,7 +334,7 @@
     const isGasto = qcType === 'Gasto';
 
     if (qcTypeBadge) {
-      qcTypeBadge.textContent = qcType;
+      qcTypeBadge.textContent = typeLabel(qcType);
       qcTypeBadge.className = isGasto
         ? 'shrink-0 rounded-[7px] border px-2 py-0.5 text-[9px] font-bold transition cursor-pointer bg-[#DFC4BE] border-[#9B3525] text-[#9B3525]'
         : 'shrink-0 rounded-[7px] border px-2 py-0.5 text-[9px] font-bold transition cursor-pointer bg-[#B8DEC9] border-[#148456] text-[#148456]';
@@ -321,11 +356,12 @@
       if (!isGasto && qcCents === 0) {
         qcValDisplay.className =
           'text-[14px] font-medium text-[#6E6A63] flex items-center min-h-[22px]';
-        qcValDisplay.textContent = 'Valor (R$)';
+        qcValDisplay.textContent = tr('w.valLabel', 'Valor (R$)');
       } else {
         qcValDisplay.className =
           'text-[15px] font-bold text-[#5E5B55] flex items-center min-h-[22px] tabular-nums';
-        qcValDisplay.innerHTML = `<span class="mr-0.5">R$</span>${caretHtml}<span class="text-[#18181B] font-semibold">${formatted}</span>`;
+        const curPrefix = tr('w.currencyPrefix', 'R$');
+        qcValDisplay.innerHTML = `<span class="mr-0.5">${curPrefix}</span>${caretHtml}<span class="text-[#18181B] font-semibold">${formatted}</span>`;
       }
     }
 
@@ -349,7 +385,7 @@
                 class="qc-cat-chip shrink-0 rounded-lg border px-2 py-1 flex items-center gap-1.5 text-[9.5px] font-bold text-white shadow-sm cursor-pointer"
               >
                 <span class="w-4 h-4 rounded flex items-center justify-center bg-white/20 text-white">${iconEl}</span>
-                <span>${c.name}</span>
+                <span>${catLabel(c.name)}</span>
               </button>`;
           }
           const activeBorder = active ? 'border-[#18181B] ring-1 ring-[#18181B]/30' : 'border-[#18181B]/20';
@@ -360,7 +396,7 @@
               class="qc-cat-chip shrink-0 rounded-lg bg-[#ECE7DC] border ${activeBorder} px-2 py-1 flex items-center gap-1.5 text-[9.5px] font-bold text-[#18181B] cursor-pointer"
             >
               <span class="w-4 h-4 rounded flex items-center justify-center text-white" style="background-color: ${c.chipBg};">${iconEl}</span>
-              <span>${c.name}</span>
+              <span>${catLabel(c.name)}</span>
             </button>`;
         })
         .join('');
@@ -389,7 +425,10 @@
       qcOverlay.setAttribute('aria-hidden', 'false');
     }
     updateSummary(
-      `Captura Rápida aberta: ${qcType} • ${qcCat}`,
+      tr('w.summaryQcOpen', `Captura Rápida aberta: ${typeLabel(qcType)} • ${catLabel(qcCat)}`, {
+        type: typeLabel(qcType),
+        cat: catLabel(qcCat),
+      }),
       qcType === 'Ganho' ? 'sage' : 'terracotta'
     );
   }
@@ -433,7 +472,9 @@
       renderWidget1Categories();
       renderWidget1();
       updateSummary(
-        `1º widget: modo ${w1Type} selecionado`,
+        tr('w.summaryType', `1º widget: modo ${typeLabel(w1Type)} selecionado`, {
+          type: typeLabel(w1Type),
+        }),
         w1Type === 'Ganho' ? 'sage' : 'terracotta'
       );
     });
@@ -443,9 +484,13 @@
         markUserInteracted();
         w1Value = Number(btn.dataset.wval);
         renderWidget1();
-        const catSuffix = w1Cat ? ` em ${w1Cat}` : ' — escolha uma categoria';
+        const catSuffix = w1Cat ? ` — ${catLabel(w1Cat)}` : tr('w.chooseCat', ' — escolha uma categoria');
         updateSummary(
-          `1º widget: ${w1Type} de R$ ${w1Value},00${catSuffix}`,
+          tr('w.summaryVal', `1º widget: ${typeLabel(w1Type)} de ${fmtWholeAmount(w1Value)}${catSuffix}`, {
+            type: typeLabel(w1Type),
+            val: fmtWholeAmount(w1Value),
+            suffix: catSuffix,
+          }),
           w1Type === 'Ganho' ? 'sage' : 'terracotta'
         );
       });
@@ -456,7 +501,7 @@
       if (w1Value === null || w1Cat === null) {
         if (w1Value === null) triggerAnim(w1ValRow, 'w1-nudge');
         if (w1Cat === null) triggerAnim(w1CatRow, 'w1-nudge');
-        showToast('Selecione um valor e uma categoria para registrar');
+        showToast(tr('toast.widgetSelectBoth', 'Selecione um valor e uma categoria para registrar'));
         return;
       }
 
@@ -471,17 +516,33 @@
       triggerAnim(w1AlertBadge, 'is-popping');
 
       showToast(
-        `${registeredType} de R$ ${registeredValue},00 em ${registeredCat} registrado! (${w1AlertCount})`
+        tr('toast.widgetRegistered', `${typeLabel(registeredType)} de ${fmtWholeAmount(registeredValue)} em ${catLabel(registeredCat)} registrado! (${w1AlertCount})`, {
+          type: typeLabel(registeredType),
+          val: fmtWholeAmount(registeredValue),
+          cat: catLabel(registeredCat),
+          count: w1AlertCount,
+        })
       );
       updateSummary(
-        `Registrado: ${registeredType} de R$ ${registeredValue},00 em ${registeredCat} • Alertas: ${w1AlertCount}`,
+        tr('w.summaryReg', `Registrado: ${typeLabel(registeredType)} de ${fmtWholeAmount(registeredValue)} em ${catLabel(registeredCat)} • Alertas: ${w1AlertCount}`, {
+          type: typeLabel(registeredType),
+          val: fmtWholeAmount(registeredValue),
+          cat: catLabel(registeredCat),
+          count: w1AlertCount,
+        }),
         'amber'
       );
     });
 
     w1AlertBadge?.addEventListener('click', () => {
       markUserInteracted();
-      showToast(`${w1AlertCount} registro(s) salvo(s) pelo widget`);
+      showToast(
+        w1AlertCount === 1
+          ? tr('toast.widgetAlertOne', '1 registro salvo pelo widget')
+          : tr('toast.widgetAlertMany', `${w1AlertCount} registros salvos pelo widget`, {
+              count: w1AlertCount,
+            })
+      );
     });
 
     w2TypeBtns.forEach((btn) => {
@@ -490,7 +551,9 @@
         w2Type = btn.dataset.w2type === 'Gasto' ? 'Gasto' : 'Ganho';
         renderWidget2();
         updateSummary(
-          `2º widget em ${w2Type} — toque em um ícone para abrir a Captura Rápida`,
+          tr('w.summaryW2', `2º widget em ${typeLabel(w2Type)} — toque em um ícone para abrir a Captura Rápida`, {
+            type: typeLabel(w2Type),
+          }),
           w2Type === 'Ganho' ? 'sage' : 'terracotta'
         );
       });
@@ -539,11 +602,24 @@
 
     document.getElementById('qc-save-btn')?.addEventListener('click', () => {
       markUserInteracted();
-      const amount = qcCents > 0 ? `R$ ${formatCentsPtBr(qcCents)}` : 'R$ 0,00';
+      const prefix = tr('w.currencyPrefix', 'R$');
+      const zero = App.i18n && App.i18n.isEn() ? '$0.00' : 'R$ 0,00';
+      const amount = qcCents > 0 ? `${prefix}${App.i18n && App.i18n.isEn() ? '' : ' '}${formatCentsPtBr(qcCents)}` : zero;
       const label = qcNameInput?.value.trim() ? ` (${qcNameInput.value.trim()})` : '';
-      showToast(`Rascunho de ${qcType} salvo: ${amount} em ${qcCat}${label}`);
+      showToast(
+        tr('toast.qcSaved', `Rascunho de ${typeLabel(qcType)} salvo: ${amount} em ${catLabel(qcCat)}${label}`, {
+          type: typeLabel(qcType),
+          val: amount,
+          cat: catLabel(qcCat),
+          label,
+        })
+      );
       updateSummary(
-        `Rascunho salvo: ${qcType} de ${amount} em ${qcCat}`,
+        tr('w.summaryQcSaved', `Rascunho salvo: ${typeLabel(qcType)} de ${amount} em ${catLabel(qcCat)}`, {
+          type: typeLabel(qcType),
+          val: amount,
+          cat: catLabel(qcCat),
+        }),
         qcType === 'Ganho' ? 'sage' : 'terracotta'
       );
       closeQuickCapture();
@@ -551,7 +627,7 @@
 
     document.getElementById('qc-complete-btn')?.addEventListener('click', () => {
       markUserInteracted();
-      showToast('Abrindo lançamento completo...');
+      showToast(tr('toast.qcOpening', 'Abrindo lançamento completo...'));
       closeQuickCapture();
     });
 
@@ -601,6 +677,13 @@
       );
       widgetObserver.observe(secWidgets);
     }
+
+    App.i18n?.onChange(() => {
+      renderWidget1Categories();
+      renderWidget1();
+      renderWidget2();
+      if (qcOpen) renderQuickCapture();
+    });
 
     renderWidget1Categories();
     renderWidget1();

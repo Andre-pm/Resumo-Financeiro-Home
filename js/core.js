@@ -5,7 +5,9 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
   const fmtBRL = (n) =>
-    n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    window.ResumoApp?.i18n
+      ? window.ResumoApp.i18n.fmtMoney(n)
+      : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let toastTimer = null;
@@ -33,13 +35,16 @@
       } else {
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          showToast('Em breve disponível na App Store!');
+          const msg = window.ResumoApp?.i18n
+            ? window.ResumoApp.i18n.t('toast.appStoreSoon')
+            : 'Em breve disponível na App Store!';
+          showToast(msg);
         });
       }
     });
   }
 
-  window.ResumoApp = {
+  window.ResumoApp = Object.assign(window.ResumoApp || {}, {
     APP_STORE_URL,
     clamp,
     lerp,
@@ -48,5 +53,5 @@
     prefersReducedMotion,
     showToast,
     initAppStoreLinks,
-  };
+  });
 })();

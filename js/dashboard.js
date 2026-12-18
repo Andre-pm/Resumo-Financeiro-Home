@@ -63,6 +63,10 @@
   let pendingCountEl = null;
   let billItems = [];
 
+  function tr(key, fallback, params) {
+    return App.i18n ? App.i18n.t(key, params) : fallback;
+  }
+
   function buildDashMonths() {
     const now = new Date();
     const baseYear = now.getFullYear();
@@ -73,50 +77,50 @@
         offset: -2,
         income: 5400,
         expenses: 3250,
-        cat: { emoji: 'restaurant', color: '#1791A4', name: 'Alimentação', spent: 420, limit: 1500, pct: 28 },
+        cat: { emoji: 'restaurant', color: '#1791A4', nameKey: 'dash.catFood', name: 'Alimentação', spent: 420, limit: 1500, pct: 28 },
         bills: [
-          { title: 'Aluguel', catIcon: 'home', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Pago dia 10', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
-          { title: 'Energia', catIcon: 'home', catLabel: 'Casa', catClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Pago dia 15', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
+          { titleKey: 'dash.billRent', title: 'Aluguel', catIcon: 'home', catLabelKey: 'dash.catLabelHousing', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.duePaid10', due: 'Pago dia 10', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
+          { titleKey: 'dash.billEnergy', title: 'Energia', catIcon: 'home', catLabelKey: 'dash.catLabelHome', catLabel: 'Casa', catClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.duePaid15', due: 'Pago dia 15', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
         ],
       },
       {
         offset: -1,
         income: 6100,
         expenses: 3450,
-        cat: { emoji: 'directions_car', color: '#FF8A5C', name: 'Transporte', spent: 540, limit: 1200, pct: 45 },
+        cat: { emoji: 'directions_car', color: '#FF8A5C', nameKey: 'dash.catTransport', name: 'Transporte', spent: 540, limit: 1200, pct: 45 },
         bills: [
-          { title: 'Aluguel', catIcon: 'home', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Pago dia 10', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
-          { title: 'Internet', catIcon: 'home', catLabel: 'Casa', catClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Pago dia 12', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
+          { titleKey: 'dash.billRent', title: 'Aluguel', catIcon: 'home', catLabelKey: 'dash.catLabelHousing', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.duePaid10', due: 'Pago dia 10', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
+          { titleKey: 'dash.billInternet', title: 'Internet', catIcon: 'home', catLabelKey: 'dash.catLabelHome', catLabel: 'Casa', catClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.duePaid12', due: 'Pago dia 12', dueClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: true },
         ],
       },
       {
         offset: 0,
         income: 6800,
         expenses: 3120,
-        cat: { emoji: 'celebration', color: '#FF5C9A', name: 'Lazer/Entretenimento', spent: 484.7, limit: 1500, pct: 32 },
+        cat: { emoji: 'celebration', color: '#FF5C9A', nameKey: 'dash.catLeisure', name: 'Lazer/Entretenimento', spent: 484.7, limit: 1500, pct: 32 },
         bills: [
-          { title: 'Aluguel', catIcon: 'home', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Hoje', dueClass: 'app-chip app-accent-link text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
-          { title: 'Internet', catIcon: 'home', catLabel: 'Casa', catClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Em 2 dias', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
+          { titleKey: 'dash.billRent', title: 'Aluguel', catIcon: 'home', catLabelKey: 'dash.catLabelHousing', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.dueToday', due: 'Hoje', dueClass: 'app-chip app-accent-link text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
+          { titleKey: 'dash.billInternet', title: 'Internet', catIcon: 'home', catLabelKey: 'dash.catLabelHome', catLabel: 'Casa', catClass: 'app-chip app-green text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.dueIn2Days', due: 'Em 2 dias', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
         ],
       },
       {
         offset: 1,
         income: 7250,
         expenses: 3600,
-        cat: { emoji: 'receipt_long', color: '#2C7D6A', name: 'Impostos/Taxas', spent: 810, limit: 1500, pct: 54 },
+        cat: { emoji: 'receipt_long', color: '#2C7D6A', nameKey: 'dash.catTaxes', name: 'Impostos/Taxas', spent: 810, limit: 1500, pct: 54 },
         bills: [
-          { title: 'Aluguel', catIcon: 'home', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Dia 10', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
-          { title: 'Seguro Auto', catIcon: 'directions_car', catLabel: 'Transporte', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Dia 18', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
+          { titleKey: 'dash.billRent', title: 'Aluguel', catIcon: 'home', catLabelKey: 'dash.catLabelHousing', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.dueDay10', due: 'Dia 10', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
+          { titleKey: 'dash.billAutoIns', title: 'Seguro Auto', catIcon: 'directions_car', catLabelKey: 'dash.catLabelTransport', catLabel: 'Transporte', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.dueDay18', due: 'Dia 18', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
         ],
       },
       {
         offset: 2,
         income: 7900,
         expenses: 3380,
-        cat: { emoji: 'favorite', color: '#16724D', name: 'Saúde e Bem-estar', spent: 760, limit: 2000, pct: 38 },
+        cat: { emoji: 'favorite', color: '#16724D', nameKey: 'dash.catHealth', name: 'Saúde e Bem-estar', spent: 760, limit: 2000, pct: 38 },
         bills: [
-          { title: 'Aluguel', catIcon: 'home', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Dia 10', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
-          { title: 'Academia', catIcon: 'favorite', catLabel: 'Saúde', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', due: 'Dia 15', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
+          { titleKey: 'dash.billRent', title: 'Aluguel', catIcon: 'home', catLabelKey: 'dash.catLabelHousing', catLabel: 'Moradia', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.dueDay10', due: 'Dia 10', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
+          { titleKey: 'dash.billGym', title: 'Academia', catIcon: 'favorite', catLabelKey: 'dash.catLabelHealth', catLabel: 'Saúde', catClass: 'app-chip text-[8px] font-bold px-1.5 py-0.5 rounded-full inline-flex items-center gap-0.5', dueKey: 'dash.dueDay15', due: 'Dia 15', dueClass: 'app-chip app-muted text-[8px] font-bold px-1.5 py-0.5 rounded-full', paid: false },
         ],
       },
     ];
@@ -124,12 +128,16 @@
     let runningTotal = 0;
     return templates.map((tpl) => {
       const date = new Date(baseYear, baseMonth + tpl.offset, 1);
-      const label = `${MONTH_NAMES_PT[date.getMonth()]} ${date.getFullYear()}`;
+      const monthIdx = date.getMonth();
+      const year = date.getFullYear();
+      const label = `${MONTH_NAMES_PT[monthIdx]} ${year}`;
       const prevBalance = runningTotal;
       const total = prevBalance + tpl.income - tpl.expenses;
       runningTotal = total;
 
       return {
+        monthIdx,
+        year,
         label,
         income: tpl.income,
         expenses: tpl.expenses,
@@ -166,11 +174,11 @@
   }
 
   function getMaskedText(orig) {
-    if (!orig) return 'R$ ••••';
-    if (orig.startsWith('Gasto:')) return 'Gasto: R$ •••• / R$ ••••';
-    if (orig.startsWith('+')) return '+ R$ ••••';
-    if (orig.startsWith('-')) return '- R$ ••••';
-    return 'R$ ••••';
+    if (!orig) return tr('dash.maskedDefault', 'R$ ••••');
+    if (orig.startsWith('Gasto:') || orig.startsWith('Spent:')) return tr('dash.maskedSpent', 'Gasto: R$ •••• / R$ ••••');
+    if (orig.startsWith('+')) return tr('dash.maskedPlus', '+ R$ ••••');
+    if (orig.startsWith('-')) return tr('dash.maskedMinus', '- R$ ••••');
+    return tr('dash.maskedDefault', 'R$ ••••');
   }
 
   function formatMoneyEl(el, formattedText) {
@@ -186,17 +194,17 @@
     const dueEl = item.querySelector('.bill-due');
     const badgeEl = item.querySelector('.bill-status-badge');
 
-    if (titleEl) titleEl.textContent = bill.title;
+    if (titleEl) titleEl.textContent = tr(bill.titleKey, bill.title);
     if (catEl) {
       catEl.className = `bill-cat ${bill.catClass}`;
-      catEl.innerHTML = `<span class="material-icons-round text-[10px]" aria-hidden="true">${bill.catIcon}</span><span>${bill.catLabel}</span>`;
+      catEl.innerHTML = `<span class="material-icons-round text-[10px]" aria-hidden="true">${bill.catIcon}</span><span>${tr(bill.catLabelKey, bill.catLabel)}</span>`;
     }
     if (dueEl) {
-      dueEl.textContent = bill.due;
+      dueEl.textContent = tr(bill.dueKey, bill.due);
       dueEl.className = `bill-due ${bill.dueClass}`;
     }
     if (badgeEl) {
-      badgeEl.textContent = bill.paid ? 'Pago ✓' : 'Pendente';
+      badgeEl.textContent = bill.paid ? tr('dash.paid', 'Pago ✓') : tr('dash.pending', 'Pendente');
       badgeEl.className = bill.paid
         ? 'bill-status-badge text-[8.5px] font-extrabold app-green'
         : 'bill-status-badge text-[8.5px] font-extrabold app-accent-link';
@@ -207,7 +215,11 @@
     if (!pendingCountEl || !month) return;
     const remaining = month.bills.filter((b) => !b.paid).length;
     pendingCountEl.textContent =
-      remaining === 0 ? 'Tudo pago ✓' : `${remaining} pendente(s)`;
+      remaining === 0
+        ? tr('dash.allPaid', 'Tudo pago ✓')
+        : remaining === 1
+          ? tr('dash.pendingOne', '1 pendente')
+          : tr('dash.pendingMany', `${remaining} pendentes`, { count: remaining });
   }
 
   function renderMonth(
@@ -222,7 +234,8 @@
     cancelDashNumberAnim();
 
     if (dashMonthLabel) {
-      dashMonthLabel.textContent = month.label;
+      const mName = App.i18n ? App.i18n.getMonthName(month.monthIdx) : MONTH_NAMES_PT[month.monthIdx];
+      dashMonthLabel.textContent = `${mName} ${month.year}`;
       dashMonthLabel.classList.remove('slide-next', 'slide-prev');
       if (animate && !prefersReducedMotion && direction !== 0) {
         triggerClassAnim(dashMonthLabel, direction > 0 ? 'slide-next' : 'slide-prev');
@@ -249,14 +262,18 @@
     if (dashExpenseVal) dashExpenseVal.dataset.orig = targetExpenseStr;
     if (dashPrevBalanceVal) dashPrevBalanceVal.dataset.orig = targetPrevStr;
 
-    const targetCatSpentStr = `Gasto: ${fmtBRL(month.cat.spent)} / ${fmtBRL(month.cat.limit)}`;
+    const targetCatSpentStr = tr(
+      'dash.spentFmt',
+      `Gasto: ${fmtBRL(month.cat.spent)} / ${fmtBRL(month.cat.limit)}`,
+      { spent: fmtBRL(month.cat.spent), limit: fmtBRL(month.cat.limit) }
+    );
     if (dashCatEmoji) {
       if (month.cat.color) dashCatEmoji.style.color = month.cat.color;
       dashCatEmoji.textContent = month.cat.emoji;
     }
-    if (dashCatName) dashCatName.textContent = month.cat.name;
+    if (dashCatName) dashCatName.textContent = tr(month.cat.nameKey, month.cat.name);
     formatMoneyEl(dashCatSpent, targetCatSpentStr);
-    if (dashCatPct) dashCatPct.textContent = `${month.cat.pct}% usado`;
+    if (dashCatPct) dashCatPct.textContent = tr('dash.usedPct', `${month.cat.pct}% usado`, { pct: month.cat.pct });
     if (dashCatBar) {
       dashCatBar.style.width = animateBar ? `${month.cat.pct}%` : '0%';
     }
@@ -366,7 +383,9 @@
       themeToggleIcon.textContent = dark ? '☾' : '☀';
     }
     if (themeToggleLabel) {
-      themeToggleLabel.textContent = dark ? 'Tema Escuro • Ver Claro' : 'Tema Claro • Ver Escuro';
+      themeToggleLabel.textContent = dark
+        ? tr('dash.themeDarkLabel', 'Tema Escuro • Ver Claro')
+        : tr('dash.themeLightLabel', 'Tema Claro • Ver Escuro');
     }
   }
 
@@ -397,7 +416,10 @@
       phoneEyeIcon.textContent = isPrivate ? 'visibility_off' : 'visibility';
     }
     if (btnPhoneEye) {
-      btnPhoneEye.setAttribute('aria-label', isPrivate ? 'Mostrar valores' : 'Ocultar valores');
+      btnPhoneEye.setAttribute(
+        'aria-label',
+        isPrivate ? tr('dash.eyeShow', 'Mostrar valores') : tr('dash.eyeHide', 'Ocultar valores')
+      );
     }
   }
 
@@ -465,7 +487,7 @@
         updateBillRow(item, bill);
         updatePendingBillsCount(month);
         if (bill.paid) {
-          showToast('Conta marcada como paga!');
+          showToast(tr('toast.billPaid', 'Conta marcada como paga!'));
         }
       });
     });
@@ -556,6 +578,17 @@
       );
       dashObserver.observe(secPlanilha);
     }
+
+    App.i18n?.onChange(() => {
+      applyPhoneTheme(isPhoneDark, { animateWave: false, syncAll: false });
+      renderMonth(dashMonthIdx, { animate: false, animateBar: true });
+      if (btnPhoneEye) {
+        btnPhoneEye.setAttribute(
+          'aria-label',
+          isPrivate ? tr('dash.eyeShow', 'Mostrar valores') : tr('dash.eyeHide', 'Ocultar valores')
+        );
+      }
+    });
   }
 
   App.dashboard = {
