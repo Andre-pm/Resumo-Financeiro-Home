@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andre-pm.github.io/Resumo-Financeiro-Home/sitemap.xml

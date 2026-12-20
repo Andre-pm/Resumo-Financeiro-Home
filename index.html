@@ -5,7 +5,89 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="ZAXjx-65hF_tnfPJ33jo--LBUZ3ezDpW4Nh8BYYlaUc" />
-  <title>Resumo Financeiro</title>
+  <title>Resumo Financeiro — App de Controle Financeiro Pessoal</title>
+  <meta name="description" data-i18n-content="page.description" content="Resumo Financeiro é o app de controle financeiro pessoal criado por André Pereira Martins. Organize gastos, faturas, limites por categoria e lembretes offline." />
+  <meta name="author" content="André Pereira Martins" />
+  <meta name="keywords" content="Resumo Financeiro, app resumo financeiro, app de controle financeiro, controle financeiro pessoal, aplicativo financeiro iPhone, organizar gastos, faturas de cartão, André Pereira Martins, André Martins" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://andre-pm.github.io/Resumo-Financeiro-Home/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://andre-pm.github.io/Resumo-Financeiro-Home/" />
+  <link rel="alternate" hreflang="en" href="https://andre-pm.github.io/Resumo-Financeiro-Home/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://andre-pm.github.io/Resumo-Financeiro-Home/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Resumo Financeiro" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://andre-pm.github.io/Resumo-Financeiro-Home/" />
+  <meta property="og:title" data-i18n-content="page.title" content="Resumo Financeiro — App de Controle Financeiro Pessoal" />
+  <meta property="og:description" data-i18n-content="page.ogDescription" content="Substitua sua planilha por um controle financeiro simples, rápido e 100% privado no seu bolso. Criado por André Pereira Martins." />
+  <meta property="og:image" content="https://andre-pm.github.io/Resumo-Financeiro-Home/assets/images/app_icon_dark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Logo do app Resumo Financeiro" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" data-i18n-content="page.title" content="Resumo Financeiro — App de Controle Financeiro Pessoal" />
+  <meta name="twitter:description" data-i18n-content="page.ogDescription" content="Substitua sua planilha por um controle financeiro simples, rápido e 100% privado no seu bolso. Criado por André Pereira Martins." />
+  <meta name="twitter:image" content="https://andre-pm.github.io/Resumo-Financeiro-Home/assets/images/app_icon_dark.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://andre-pm.github.io/Resumo-Financeiro-Home/#website",
+        "name": "Resumo Financeiro",
+        "alternateName": "Financial Summary",
+        "url": "https://andre-pm.github.io/Resumo-Financeiro-Home/",
+        "inLanguage": ["pt-BR", "en"],
+        "publisher": {
+          "@id": "https://andre-pm.github.io/Resumo-Financeiro-Home/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://andre-pm.github.io/Resumo-Financeiro-Home/#author",
+        "name": "André Pereira Martins",
+        "alternateName": "André Martins",
+        "jobTitle": "Engenheiro de Software",
+        "url": "https://www.linkedin.com/in/andre-pm/",
+        "sameAs": [
+          "https://www.linkedin.com/in/andre-pm/",
+          "https://github.com/Andre-pm"
+        ]
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://andre-pm.github.io/Resumo-Financeiro-Home/#app",
+        "name": "Resumo Financeiro",
+        "alternateName": ["App Resumo Financeiro", "Financial Summary"],
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "iOS",
+        "inLanguage": ["pt-BR", "en"],
+        "url": "https://andre-pm.github.io/Resumo-Financeiro-Home/",
+        "image": "https://andre-pm.github.io/Resumo-Financeiro-Home/assets/images/app_icon_dark.png",
+        "description": "App de controle financeiro pessoal offline para organizar gastos, faturas de cartão de crédito, limites por categoria, widgets rápidos e lembretes de vencimento com proteção por Face ID.",
+        "author": {
+          "@id": "https://andre-pm.github.io/Resumo-Financeiro-Home/#author"
+        },
+        "creator": {
+          "@id": "https://andre-pm.github.io/Resumo-Financeiro-Home/#author"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/images/app_icon_dark.png" />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -152,6 +234,10 @@
 
         <!-- Headline -->
         <div class="text-center max-w-2xl mx-auto mb-3 sm:mb-5">
+          <div class="inline-flex items-center gap-1.5 mb-2.5 px-3 py-1 rounded-full bg-terracotta/10 border border-terracotta/20 text-[11px] font-bold text-terracotta">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Resumo Financeiro • Controle Financeiro Pessoal</span>
+          </div>
           <h1 data-i18n-html="hero.title" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-obsidian">
             Sua planilha virou <span class="text-terracotta">App</span>
           </h1>
@@ -1870,7 +1956,7 @@
   <!-- ============================================
        INTERACTIVE LOGIC & SCROLL ANIMATION ENGINE
        ============================================ -->
-  <script src="js/i18n.js?v=3" defer></script>
+  <script src="js/i18n.js?v=4" defer></script>
   <script src="js/core.js?v=3" defer></script>
   <script src="js/hero-logo.js?v=4" defer></script>
   <script src="js/scroll-engine.js?v=3" defer></script>

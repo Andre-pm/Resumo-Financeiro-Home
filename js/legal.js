@@ -24,7 +24,9 @@
     'footer.terms': 'Terms of Use',
     'footer.madeBy': 'Made by',
     'footer.backToTop': 'Back to top ↑',
-    'privacy.title': 'Privacy Policy — Financial Summary',
+    'privacy.title': 'Privacy Policy — Financial Summary App',
+    'privacy.metaDesc':
+      'Privacy Policy for the Financial Summary personal finance app by André Pereira Martins. 100% local storage, AES-256 encrypted backups, and Face ID protection.',
     'privacy.badge': 'Legal Document • Privacy',
     'privacy.updated': 'Last updated: December 18, 2026',
     'privacy.h1': 'Privacy Policy',
@@ -37,7 +39,9 @@
     'privacy.card2Desc': 'Backups protected by password and biometrics.',
     'privacy.card3Title': 'Zero Data Selling',
     'privacy.card3Desc': '100% local finances; optional email only for PRO Early Access.',
-    'terms.title': 'Terms of Use — Financial Summary',
+    'terms.title': 'Terms of Use — Financial Summary App',
+    'terms.metaDesc':
+      'Terms of Use for the Financial Summary mobile app by André Pereira Martins. Offline-first operation, Free and PRO plans, and encrypted backup rules.',
     'terms.badge': 'Legal Document • Terms',
     'terms.updated': 'Last updated: December 18, 2026',
     'terms.h1': 'Terms of Use',
@@ -231,6 +235,9 @@
     var origAriaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-legal-i18n-aria]')).map(function (el) {
       return { el: el, key: el.getAttribute('data-legal-i18n-aria'), orig: el.getAttribute('aria-label') || '' };
     });
+    var origContentNodes = Array.prototype.slice.call(document.querySelectorAll('[data-legal-i18n-content]')).map(function (el) {
+      return { el: el, key: el.getAttribute('data-legal-i18n-content'), orig: el.getAttribute('content') || '' };
+    });
     var crossLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-legal-cross]'));
     var pageKey = document.body.classList.contains('page-terms') ? 'terms' : 'privacy';
 
@@ -259,6 +266,9 @@
       });
       origAriaNodes.forEach(function (item) {
         item.el.setAttribute('aria-label', isEn && LEGAL_EN[item.key] !== undefined ? LEGAL_EN[item.key] : item.orig);
+      });
+      origContentNodes.forEach(function (item) {
+        item.el.setAttribute('content', isEn && LEGAL_EN[item.key] !== undefined ? LEGAL_EN[item.key] : item.orig);
       });
       crossLinks.forEach(function (link) {
         var base = link.getAttribute('data-legal-cross');

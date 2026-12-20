@@ -44,7 +44,11 @@
   // English translations for index.html static elements (PT-BR is preserved from the DOM)
   const EN_DOM = {
     // Document & Meta
-    'page.title': 'Financial Summary',
+    'page.title': 'Financial Summary — Personal Finance & Budgeting App',
+    'page.description':
+      'Financial Summary is an offline-first personal finance and budgeting app by André Pereira Martins. Track expenses, bills, category budgets, and due-date alerts.',
+    'page.ogDescription':
+      'Turn your spreadsheet into simple, fast, and 100% private financial control in your pocket. Created by André Pereira Martins.',
     'brand.name': 'Financial Summary',
     'brand.logoAlt': 'Financial Summary logo',
 
@@ -84,6 +88,7 @@
     'nav.langAria': 'Language',
 
     // Hero
+    'hero.badge': 'Financial Summary • Personal Finance App',
     'hero.title': 'Your spreadsheet, now an <span class="text-terracotta">App</span>',
     'hero.subtitle': 'Clear, private financial control right in your pocket.',
     'hero.logoAria': 'Financial Summary logo animation',
@@ -639,6 +644,7 @@
       ['data-i18n-title', 'title'],
       ['data-i18n-alt', 'alt'],
       ['data-i18n-placeholder', 'placeholder'],
+      ['data-i18n-content', 'content'],
     ];
     attrPairs.forEach(([dataAttr, targetAttr]) => {
       document.querySelectorAll(`[${dataAttr}]`).forEach((el) => {

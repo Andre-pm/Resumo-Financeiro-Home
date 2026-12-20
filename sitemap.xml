@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://andre-pm.github.io/Resumo-Financeiro-Home/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andre-pm.github.io/Resumo-Financeiro-Home/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andre-pm.github.io/Resumo-Financeiro-Home/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andre-pm.github.io/Resumo-Financeiro-Home/" />
+  </url>
+  <url>
+    <loc>https://andre-pm.github.io/Resumo-Financeiro-Home/privacy.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andre-pm.github.io/Resumo-Financeiro-Home/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andre-pm.github.io/Resumo-Financeiro-Home/privacy.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andre-pm.github.io/Resumo-Financeiro-Home/privacy.html" />
+  </url>
+  <url>
+    <loc>https://andre-pm.github.io/Resumo-Financeiro-Home/terms.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://andre-pm.github.io/Resumo-Financeiro-Home/terms.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://andre-pm.github.io/Resumo-Financeiro-Home/terms.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andre-pm.github.io/Resumo-Financeiro-Home/terms.html" />
+  </url>
+</urlset>
