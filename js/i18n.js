@@ -46,14 +46,14 @@
     // Document & Meta
     'page.title': 'Financial Summary — Personal Finance & Budgeting App',
     'page.description':
-      'Financial Summary is an offline-first personal finance and budgeting app by André Pereira Martins. Track expenses, bills, category budgets, and due-date alerts.',
+      'Financial Summary is a personal finance iPhone app by André Pereira Martins. Replace your spreadsheets with simple, fast, and 100% private control — no bank links needed.',
     'page.ogDescription':
-      'Turn your spreadsheet into simple, fast, and 100% private financial control in your pocket. Created by André Pereira Martins.',
+      'Replace your spreadsheets with simple, fast, and 100% private financial control — right on your iPhone, without connecting your bank accounts.',
     'brand.name': 'Financial Summary',
     'brand.logoAlt': 'Financial Summary logo',
 
     // Side scroll nav
-    'nav.side.aria': 'Feature progress',
+    'nav.side.aria': 'Benefits progress',
     'nav.side.hero.title': 'Overview',
     'nav.side.hero': 'Home',
     'nav.side.dashboard.title': 'Dashboard & Due Dates',
@@ -72,7 +72,7 @@
     'nav.side.pdf': 'PDF',
     'nav.side.bills.title': 'Bills',
     'nav.side.bills': 'Bills',
-    'nav.side.summary.title': 'All Features',
+    'nav.side.summary.title': 'All Benefits',
     'nav.side.summary': 'Summary',
 
     // Header
@@ -84,25 +84,29 @@
     'nav.evolution': 'Progress',
     'nav.pdf': 'PDF',
     'nav.bills': 'Bills',
-    'nav.features': 'Features',
+    'nav.features': 'Benefits',
     'nav.langAria': 'Language',
 
     // Hero
     'hero.badge': 'Financial Summary • Personal Finance App',
-    'hero.title': 'Your spreadsheet, now an <span class="text-terracotta">App</span>',
-    'hero.subtitle': 'Clear, private financial control right in your pocket.',
+    'hero.title':
+      'Replace your spreadsheets with simple, fast, and <span class="text-terracotta">100% private</span> financial control.',
+    'hero.subtitle':
+      'Know exactly where your money goes in seconds — right on your iPhone, without connecting your bank accounts.',
     'hero.logoAria': 'Financial Summary logo animation',
     'hero.scrollCue': 'Scroll to explore',
+    'hero.appstore.aria': 'Download free on the App Store',
+    'hero.appstore.sub': 'Download free on the',
     'appstore.aria': 'Download on the App Store',
     'appstore.sub': 'Download on the',
 
     // Section 1: Dashboard
     'sec1.badge': '01 • Dashboard &amp; Due Dates',
-    'sec1.titlePrefix': 'Organize your spending and stay ahead of',
-    'sec1.titleHighlight': 'Due Dates',
-    'sec1.lead': 'Much simpler than a spreadsheet.',
+    'sec1.titlePrefix': 'Get complete clarity on your month in',
+    'sec1.titleHighlight': 'a single screen',
+    'sec1.lead': 'No more broken formulas and tiny cells on your phone.',
     'sec1.desc':
-      'Track <strong>Monthly Total</strong>, <strong>Income</strong>, <strong>Expenses</strong>, <strong>Positive Balance</strong>, and upcoming pending bills in a clean interface — in light or dark mode.',
+      'Track your <strong>Positive Balance</strong>, income, expenses, and upcoming bills in a clean interface (light or dark). Need to check the app on the subway or in line? Turn on <strong>discreet mode</strong> in one tap to hide your amounts.',
     'sec1.floatingBalance': 'Positive Balance',
     'sec1.greeting': 'Hi, André',
     'sec1.appSubtitle': 'Monthly Financial Summary',
@@ -135,17 +139,17 @@
     'sec2.timeSub': 'Tap to pick a time',
     'sec2.save': 'Save Settings',
     'sec2.badge': '02 • Smart Reminders',
-    'sec2.title': 'Never forget to pay a bill again',
-    'sec2.lead': 'Always get notified right on time.',
+    'sec2.title': 'Say goodbye to late fees from forgotten bills',
+    'sec2.lead': 'Get alerts before the due date, at whatever time works best for you.',
     'sec2.desc':
-      'Choose how many days before you want alerts (<strong>1 to 30 days</strong>) and pick the best time so no payment slips past its due date.',
+      'Set reminders from <strong>1 to 30 days before</strong> any bill is due and make sure no payment ever slips through the cracks.',
 
     // Section 3: Biometrics / Face ID
     'sec3.badge': '03 • Privacy &amp; Security',
-    'sec3.title': 'Protected with your biometrics',
-    'sec3.lead': 'For app access and your encrypted backups.',
+    'sec3.title': 'Your financial data belongs only to you',
+    'sec3.lead': 'No bank connections, no tracking, and protected by biometrics.',
     'sec3.desc':
-      'Your financial data stays protected with <strong>Face ID</strong> or your device passcode. Even if someone picks up your phone, your finances and backup files stay locked.',
+      'Financial Summary keeps your information locked with <strong>Face ID</strong> or your device passcode — including inside backup files. Even if someone grabs your unlocked iPhone, your finances stay protected.',
     'sec3.faceIdBoxAria': 'Test Face ID animation',
     'sec3.stageIdle': 'Locked',
     'sec3.lockTitle': 'Financial Summary locked',
@@ -164,17 +168,18 @@
     'sec4.analysisSub': 'Visual distribution for the month',
     'sec4.reset': 'Reset values',
     'sec4.badge': '04 • Limits &amp; Budget',
-    'sec4.title': 'Categorize your spending',
-    'sec4.lead': 'Keep everything under control.',
+    'sec4.title': 'Stop blowing your budget without realizing it',
+    'sec4.lead': 'Set spending caps and track your consumption in real time.',
     'sec4.desc':
-      'Set monthly caps by category and instantly see the percentage used. Tap <strong>+ $50</strong> on the interactive phone preview to watch the bars and donut chart update live.',
+      'Set monthly limits for categories like <strong>Food</strong> or <strong>Leisure</strong>. Visual bars immediately show how much you can still spend before ending the month in the red.',
 
     // Section 5: Widgets
-    'sec5.badge': '05 • iPhone Home Screen',
-    'sec5.title': 'Add Widgets',
-    'sec5.lead': 'Log entries in one tap, straight from your Home Screen.',
+    'sec5.badge': '05 • iPhone Home Screen (Widgets)',
+    'sec5.title': 'Log an expense in under 3 seconds',
+    'sec5.lead':
+      'The #1 reason people quit tracking finances is the hassle of writing things down. We solved that.',
     'sec5.desc':
-      'Choose between the direct <strong>Expense / Income</strong> shortcut by category or the quick-value widget (<strong>+$10, +$20, +$50, +$100</strong>) to log in seconds without even opening the app.',
+      'Add interactive widgets to your iPhone Home Screen. Log quick amounts (<strong>+$10, +$20, +$50, +$100</strong>) with a single tap, without even opening the app.',
     'sec5.w1v10': '+$10',
     'sec5.w1v20': '+$20',
     'sec5.w1v50': '+$50',
@@ -210,17 +215,17 @@
     'sec6.mMar': 'Mar',
     'sec6.mApr': 'Apr',
     'sec6.badge': '06 • History &amp; Charts',
-    'sec6.title': 'Track your financial progress up close',
-    'sec6.lead': 'Move forward with greater peace of mind.',
+    'sec6.title': 'Watch your wealth grow month after month',
+    'sec6.lead': 'Turn scattered numbers into smart decisions.',
     'sec6.desc':
-      'Compare your <strong>Total Savings</strong> month over month and follow your expense curve in clean, easy-to-read charts.',
+      'Compare your expense curve and track your <strong>Total Savings</strong> in straightforward charts built so you understand your progress without needing to be an expert.',
 
     // Section 7: PDF Export
     'sec7.badge': '07 • PDF Reports',
-    'sec7.title': 'Export and share with anyone',
-    'sec7.lead': 'Keep your financial records ready and organized.',
+    'sec7.title': 'Share statements or archive everything in one tap',
+    'sec7.lead': 'Professional reports ready to send.',
     'sec7.desc':
-      'Generate full <strong>PDF</strong> reports by <strong>Monthly, Quarterly, or Annual</strong> period and share in seconds with your accountant, family, or personal archive.',
+      'Export <strong>Monthly, Quarterly, or Annual</strong> balance sheets as <strong>PDF</strong> in seconds. Ideal for sending to your accountant, aligning bills with family, or keeping your history offline.',
     'sec7.fileBadgeTitle': 'Instant export',
     'sec7.fileBadgeSub': 'Pick period, year, and month',
     'sec7.sheetTitle': 'Export PDF Report',
@@ -263,36 +268,36 @@
     'sec8.day2': '2nd',
     'sec8.saveCard': 'Save Card',
     'sec8.badge': '08 • Cards &amp; Bills',
-    'sec8.title': 'Organize your bills',
-    'sec8.lead': 'Get a clear overview of all your credit cards.',
+    'sec8.title': 'Master your card bills before they snowball',
+    'sec8.lead': 'All your credit cards organized by color and date.',
     'sec8.desc':
-      'Customize each card with your favorite color, record its <strong>closing day</strong> and <strong>due day</strong>, and enable <strong>haptic feedback</strong> for interactions.',
+      'Save each card’s <strong>closing day</strong> and <strong>due day</strong> so you know the exact best day to buy and avoid surprises at the end of the month.',
 
     // Section 9: Features Bento + CTA
-    'sec9.badge': 'Full App Overview',
-    'sec9.title': 'Every feature in one place',
+    'sec9.badge': 'Benefits Overview',
+    'sec9.title': 'Every benefit in one place',
     'sec9.subtitle':
-      'Each module was built to replace complex spreadsheets with fast, visual, and completely private control.',
-    'sec9.b1Title': 'Monthly Dashboard',
-    'sec9.b1Desc': 'Monthly total, income and expenses, Positive Balance badge, and upcoming pending bills.',
-    'sec9.b2Title': 'Due Date Reminders',
-    'sec9.b2Desc': 'Alerts from 1 to 30 days before due dates with a custom notification time.',
-    'sec9.b3Title': 'Biometrics &amp; Backups',
-    'sec9.b3Desc': 'Face ID or device passcode lock encrypting both the app and your backups.',
-    'sec9.b4Title': 'Light &amp; Dark Theme',
-    'sec9.b4Desc': 'Minimalist adaptive look plus an eye toggle to hide values in public.',
-    'sec9.b5Title': 'Category Limits',
-    'sec9.b5Desc': 'Spending goals (e.g., Food and Housing) with usage bars and a donut chart.',
-    'sec9.b6Title': 'Quick Widgets',
-    'sec9.b6Desc': 'Expense/Income shortcuts and +$10, +$20, +$50, +$100 right on your Home Screen.',
-    'sec9.b7Title': 'Progress &amp; History',
-    'sec9.b7Desc': 'Cumulative Savings chart, monthly expense comparison, and dedicated tabs.',
-    'sec9.b8Title': 'Reports &amp; Bills',
-    'sec9.b8Desc': 'Monthly/Quarterly/Annual PDF export, color-coded cards, and haptic feedback.',
+      'Everything you need to replace spreadsheets with a lightweight, visual, and 100% private money routine.',
+    'sec9.b1Title': 'Clarity on One Screen',
+    'sec9.b1Desc': 'Positive Balance, income, expenses, and upcoming bills together — zero broken formulas.',
+    'sec9.b2Title': 'Zero Late-Fee Surprises',
+    'sec9.b2Desc': 'Alerts 1 to 30 days before due dates, scheduled at the time that works best for you.',
+    'sec9.b3Title': 'Complete Privacy',
+    'sec9.b3Desc': 'No bank links, no tracking, and locked with Face ID across the app and your backups.',
+    'sec9.b4Title': 'Discreet Mode &amp; Themes',
+    'sec9.b4Desc': 'Clean light or dark interface plus a one-tap toggle to hide amounts in public.',
+    'sec9.b5Title': 'Budgets Under Control',
+    'sec9.b5Desc': 'Monthly category caps with visual bars showing right away how much you have left to spend.',
+    'sec9.b6Title': 'Expenses Logged in 3s',
+    'sec9.b6Desc': 'Interactive Home Screen widgets (+$10, +$20, +$50, +$100) without even opening the app.',
+    'sec9.b7Title': 'Growing Savings',
+    'sec9.b7Desc': 'Clear Total Savings and expense trend charts built for smarter monthly decisions.',
+    'sec9.b8Title': 'PDFs &amp; Card Mastery',
+    'sec9.b8Desc': 'Monthly, Quarterly, or Annual PDF statements plus closing and due dates for every card.',
     'sec9.ctaBadge': 'Available for iPhone',
-    'sec9.ctaTitle': 'Download now',
+    'sec9.ctaTitle': 'Start organizing your money today',
     'sec9.ctaDesc':
-      'Turn your spreadsheet into simple, fast, and private financial control in your pocket <strong class="text-white font-extrabold">and enjoy peace of mind all month</strong>.',
+      'Lightweight, intuitive, and built for everyday life on iPhone. Take control of your finances without the hassle.',
 
     // Footer
     'footer.legalAria': 'Legal documents',
