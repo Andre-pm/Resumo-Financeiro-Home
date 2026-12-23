@@ -1,5 +1,5 @@
 (function () {
-  const APP_STORE_URL = ''; // Cole aqui a URL oficial da App Store quando estiver pronta
+  const APP_STORE_URL = 'https://testflight.apple.com/join/r7WQaDKt'; // Cole aqui a URL oficial da App Store quando estiver pronta
 
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const lerp = (a, b, t) => a + (b - a) * t;

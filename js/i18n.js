@@ -95,9 +95,9 @@
       'Know exactly where your money goes in seconds — right on your iPhone, without connecting your bank accounts.',
     'hero.logoAria': 'Financial Summary logo animation',
     'hero.scrollCue': 'Scroll to explore',
-    'hero.appstore.aria': 'Download free on the App Store',
-    'hero.appstore.sub': 'Download free on the',
-    'appstore.aria': 'Download on the App Store',
+    'hero.appstore.aria': 'Try Free (Early Access)',
+    'hero.appstore.sub': 'Try Free (Early Access)',
+    'appstore.aria': 'Download on the TestFlight',
     'appstore.sub': 'Download on the',
 
     // Section 1: Dashboard
